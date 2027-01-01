@@ -457,8 +457,9 @@ async function loadUserDeletionRequests(){
     item.append(details);el.append(item);
   });
   const pending=data.some(r=>r.status==='pending');
-  $('submitDeletionRequest').disabled=pending;
-  $('submitDeletionRequest').textContent=pending?'Request Pending':'Submit Deletion Request';
+  const scheduled=data.some(r=>r.status==='approved'&&!r.deleted_at);
+  $('submitDeletionRequest').disabled=pending||scheduled;
+  $('submitDeletionRequest').textContent=pending?'Request Pending':scheduled?'Deletion Scheduled':'Submit Deletion Request';
 }
 async function submitDeletionRequest(){
   const reason=$('deletionReason').value.trim();
