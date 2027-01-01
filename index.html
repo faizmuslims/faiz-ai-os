@@ -650,7 +650,10 @@ $('saveProfileDetails').addEventListener('click',async()=>{
   const out=$('nicknameMessage');
   if(legalName.length<2){out.textContent='Please enter your full name as shown on your IC.';return;}
   if(nickname.length<2){out.textContent='Please enter a public nickname with at least 2 characters.';return;}
-  if(!newEmail||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(newEmail)){out.textContent='Please enter a valid email address.';return;}
+  const emailParts=newEmail.split('@');
+  if(emailParts.length!==2||!emailParts[0]||!emailParts[1].includes('.')){out.textContent='Please enter a valid email address.';return;}
+  if(!gender){out.textContent='Please select a gender option, or choose Prefer not to say.';return;}
+  if(phone.replace(/[^0-9]/g,'').length<8){out.textContent='Please enter a valid phone number.';return;}
   if(!currentUser){out.textContent='Please sign in again.';return;}
   $('saveProfileDetails').disabled=true;out.textContent='Saving profile…';
   const emailChanged=newEmail.toLowerCase()!==String(currentUser.email||'').toLowerCase();
