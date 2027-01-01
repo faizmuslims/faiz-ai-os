@@ -127,15 +127,8 @@
 .profile-upload-label{display:inline-flex;align-items:center;padding:9px 13px;border-radius:9px;cursor:pointer}
 .profile-fields-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
 .profile-field-wide{grid-column:1/-1}
-.water-sound-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
-.water-sound-choice{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-height:145px;padding:15px;text-align:left;background:#102437;border:1px solid #2b4b60;border-radius:13px;color:#e7f3fa}
-.water-sound-choice.active{border-color:#78cfc2;background:linear-gradient(145deg,#15394a,#102437);box-shadow:0 0 0 1px #78cfc255}
-.sound-choice-icon{font-size:24px;color:#9de4d9}
-.water-sound-choice strong{font-size:13px}
-.water-sound-choice small{font-size:11px;color:#9db5c7;line-height:1.45}
-.sound-choice-action{margin-top:auto;font-size:10px;letter-spacing:.5px;color:#8ed8ce;font-weight:700}
 .required-mark{font-size:10px;color:#ff9c9c;letter-spacing:.5px;margin-left:6px}
-@media(max-width:700px){.profile-fields-grid{grid-template-columns:1fr}.profile-field-wide{grid-column:auto}.water-sound-options{grid-template-columns:1fr}.profile-photo-editor{align-items:flex-start}}
+@media(max-width:700px){.profile-fields-grid{grid-template-columns:1fr}.profile-field-wide{grid-column:auto}.profile-photo-editor{align-items:flex-start}}
 </style></head><body>
 <section id="loginPanel">
   <div class="welcome-layout">
@@ -258,13 +251,8 @@
         <section class="account-section hidden" data-account-section="preferences">
           <span class="world-eyebrow">YOUR EXPERIENCE</span><h2>Preferences</h2><p class="muted">Adjust how FAIZ AI OS feels and sounds when you visit.</p>
           <label class="field">Display language<select id="prefLanguage"><option value="both">Bahasa Melayu + English</option><option value="ms">Bahasa Melayu</option><option value="en">English</option></select></label>
-          <div class="setting-row"><div><strong>Water ambience</strong><small>Play a gentle water sound when entering your world.</small></div><label class="switch"><input id="prefWaterSound" type="checkbox"><span></span></label></div>
-          <div class="setting-row"><div><strong>Interface sound</strong><small>Enable soft interaction sounds.</small></div><label class="switch"><input id="prefUiSound" type="checkbox"><span></span></label></div>
-          <div class="water-sound-options" aria-label="Choose a water ambience">
-            <button class="water-sound-choice" data-water-style="droplet" type="button"><span class="sound-choice-icon">◦</span><strong>Soft droplets</strong><small>Gentle “plup… plup” water drops</small><span class="sound-choice-action">Preview & select</span></button>
-            <button class="water-sound-choice" data-water-style="trickle" type="button"><span class="sound-choice-icon">≈</span><strong>Quiet trickle</strong><small>A tiny, delicate stream</small><span class="sound-choice-action">Preview & select</span></button>
-            <button class="water-sound-choice" data-water-style="ripple" type="button"><span class="sound-choice-icon">◎</span><strong>Calm ripples</strong><small>Soft, rounded water tones</small><span class="sound-choice-action">Preview & select</span></button>
-          </div><div id="preferencesMessage" class="auth-message" role="status"></div>
+          <div class="setting-row"><div><strong>Notification sound</strong><small>A single, gentle ripple whenever you press a button.</small></div><label class="switch"><input id="prefNotificationSound" type="checkbox"><span></span></label></div>
+          <div id="preferencesMessage" class="auth-message" role="status"></div>
         </section>
         <section class="account-section hidden" data-account-section="privacy">
           <span class="world-eyebrow">YOUR BOUNDARIES</span><h2>Privacy & safety</h2><p class="muted">Your comfort matters. These controls are personal preferences for this device.</p>
@@ -581,47 +569,28 @@ $('signupForm').addEventListener('submit',async e=>{
   $('loginEmail').value=email;
   $('loginError').textContent='Registration received. Check your email and confirm your address before signing in.';
 });
-function playInterfaceSound(){
-  if(localStorage.getItem('faizai_ui_sound')==='off')return;
+function playNotificationSound(){
+  if(localStorage.getItem('faizai_notification_sound')==='off')return;
   try{
     const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;
-    const ctx=new AudioCtx(),osc=ctx.createOscillator(),gain=ctx.createGain(),now=ctx.currentTime;
-    osc.type='sine';osc.frequency.setValueAtTime(760,now);osc.frequency.exponentialRampToValueAtTime(520,now+.055);
-    gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.012,now+.012);gain.gain.exponentialRampToValueAtTime(.0001,now+.075);
-    osc.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+.09);
-    window.setTimeout(()=>ctx.close().catch(()=>{}),180);
-  }catch(e){/* Interface audio is optional. */}
+    const ctx=new AudioCtx(),now=ctx.currentTime,master=ctx.createGain();
+    master.gain.value=.32;master.connect(ctx.destination);
+    const osc=ctx.createOscillator(),gain=ctx.createGain();
+    osc.type='sine';
+    osc.frequency.setValueAtTime(420,now);
+    osc.frequency.exponentialRampToValueAtTime(285,now+.24);
+    gain.gain.setValueAtTime(.0001,now);
+    gain.gain.exponentialRampToValueAtTime(.026,now+.035);
+    gain.gain.exponentialRampToValueAtTime(.0001,now+.34);
+    osc.connect(gain);gain.connect(master);osc.start(now);osc.stop(now+.36);
+    window.setTimeout(()=>ctx.close().catch(()=>{}),500);
+  }catch(e){/* Notification sound is optional. */}
 }
 document.addEventListener('click',e=>{
-  if(e.target.closest('button,[role="button"]')&&!e.target.closest('[data-water-style]'))playInterfaceSound();
+  const button=e.target.closest('button,[role="button"]');
+  if(button&&!button.disabled)playNotificationSound();
 });
-function playWaterSound(style=localStorage.getItem('faizai_water_style')||'droplet',force=false){
-  if(!force&&localStorage.getItem('faizai_water_sound')==='off')return;
-  try{
-    const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;
-    const ctx=new AudioCtx();const master=ctx.createGain();master.gain.value=.42;master.connect(ctx.destination);
-    const now=ctx.currentTime;
-    const tone=(frequency,start,duration,volume,shape='sine',endFrequency=null)=>{
-      const osc=ctx.createOscillator(),gain=ctx.createGain();
-      osc.type=shape;osc.frequency.setValueAtTime(frequency,now+start);
-      if(endFrequency)osc.frequency.exponentialRampToValueAtTime(endFrequency,now+start+duration);
-      gain.gain.setValueAtTime(.0001,now+start);
-      gain.gain.exponentialRampToValueAtTime(volume,now+start+.025);
-      gain.gain.exponentialRampToValueAtTime(.0001,now+start+duration);
-      osc.connect(gain);gain.connect(master);osc.start(now+start);osc.stop(now+start+duration+.04);
-    };
-    if(style==='droplet'){
-      tone(760,.05,.34,.055,'sine',390);tone(520,.48,.30,.042,'sine',300);tone(680,1.02,.28,.038,'sine',360);tone(470,1.55,.32,.035,'sine',280);
-    }else if(style==='trickle'){
-      [0,.22,.47,.72,1.02,1.28,1.55,1.82].forEach((t,i)=>tone(560+(i%3)*105,t,.22,.018,'sine',390+(i%2)*55));
-    }else{
-      tone(330,.08,.72,.035,'sine',245);tone(410,.62,.78,.027,'sine',300);tone(285,1.25,.78,.025,'sine',215);
-    }
-    window.setTimeout(()=>ctx.close().catch(()=>{}),2600);
-  }catch(e){/* Audio is optional; the world remains usable if unavailable. */}
-}
 $('enterWorld').addEventListener('click',()=>{
-  playWaterSound();
   $('entryScreen').classList.add('hidden');
   $('accountPanel').classList.add('hidden');
   $('virtualWorld').classList.remove('hidden');
@@ -634,11 +603,8 @@ $('leaveWorld').addEventListener('click',()=>{
 });
 async function loadAccountPreferences(){
   $('prefLanguage').value=localStorage.getItem('faizai_language')||'both';
-  $('prefWaterSound').checked=localStorage.getItem('faizai_water_sound')!=='off';
-  $('prefUiSound').checked=localStorage.getItem('faizai_ui_sound')!=='off';
+  $('prefNotificationSound').checked=localStorage.getItem('faizai_notification_sound')!=='off';
   $('prefProfileVisible').checked=localStorage.getItem('faizai_profile_visible')!=='off';
-  const selectedSound=localStorage.getItem('faizai_water_style')||'droplet';
-  root.querySelectorAll('[data-water-style]').forEach(b=>{const active=b.dataset.waterStyle===selectedSound;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
   const {data:profile,error:profileError}=await sb.from('member_profiles').select('legal_name,display_nickname,gender,phone_number,avatar_path').eq('user_id',currentUser.id).maybeSingle();
   const meta=currentUser?.user_metadata||{},p=profile||{};
   if(profileError)$('nicknameMessage').textContent='Could not load saved profile: '+profileError.message;
@@ -708,15 +674,11 @@ $('profilePhotoInput').addEventListener('change',async e=>{
   await loadAccountPreferences();out.textContent='Profile picture updated.';
 });
 $('prefLanguage').addEventListener('change',e=>{localStorage.setItem('faizai_language',e.target.value);$('preferencesMessage').textContent='Language preference saved on this device. Interface translation will be rolled out with the language module.';});
-$('prefWaterSound').addEventListener('change',e=>{localStorage.setItem('faizai_water_sound',e.target.checked?'on':'off');$('preferencesMessage').textContent='Water ambience preference saved.';});
-$('prefUiSound').addEventListener('change',e=>{localStorage.setItem('faizai_ui_sound',e.target.checked?'on':'off');$('preferencesMessage').textContent='Interface sound preference saved.';});
+$('prefNotificationSound').addEventListener('change',e=>{
+  localStorage.setItem('faizai_notification_sound',e.target.checked?'on':'off');
+  $('preferencesMessage').textContent=e.target.checked?'Notification sound enabled.':'Notification sound disabled.';
+});
 $('prefProfileVisible').addEventListener('change',e=>{localStorage.setItem('faizai_profile_visible',e.target.checked?'on':'off');$('preferencesMessage').textContent='Preference saved on this device. Public profile visibility will be connected when community profiles launch.';});
-root.querySelectorAll('[data-water-style]').forEach(button=>button.addEventListener('click',()=>{
-  const style=button.dataset.waterStyle;localStorage.setItem('faizai_water_style',style);
-  root.querySelectorAll('[data-water-style]').forEach(b=>{const active=b===button;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
-  playWaterSound(style,true);
-  $('preferencesMessage').textContent='Selected '+button.querySelector('strong').textContent+'. Preview played.';
-}));
 $('sendPasswordReset').addEventListener('click',async()=>{
   const out=$('securityMessage');$('sendPasswordReset').disabled=true;out.textContent='Sending reset link…';
   const {error}=await sb.auth.resetPasswordForEmail(currentUser.email,{redirectTo:window.location.origin+window.location.pathname});
