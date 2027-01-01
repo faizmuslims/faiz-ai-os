@@ -40,6 +40,48 @@
 .user-stat small{color:#95a4bf;display:block;margin-bottom:10px}
 .user-stat strong{font-size:18px;overflow-wrap:anywhere}
 @media(max-width:650px){.user-grid{grid-template-columns:1fr}.user-shell{padding:16px}}
+
+/* Immersive community entry and virtual world */
+.user-shell{min-height:100vh;padding:0;background:#070e1c;color:#eaf2ff;overflow:hidden}
+.world-topbar{height:76px;padding:0 clamp(18px,4vw,58px);display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid #ffffff12;background:#091426eF;position:relative;z-index:5}
+.world-brand{font-size:20px;font-weight:850;letter-spacing:.2px;color:#f4f8ff}.world-brand span{color:#75c6ff}.world-brand small{display:block;margin-top:4px;font-size:9px;letter-spacing:3px;color:#89a5c1;font-weight:600}
+.world-top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.world-quiet-button{background:#13243a;border:1px solid #314760;color:#cfe2f7;border-radius:9px;padding:9px 13px;font-size:12px}.world-quiet-button:hover{border-color:#72c8ce;background:#1a3049}
+.entry-screen{min-height:calc(100vh - 76px);position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;padding:70px 24px 230px;background:radial-gradient(ellipse at 50% 80%,#173b50 0,transparent 42%),linear-gradient(180deg,#091426 0%,#101f39 52%,#102d3b 100%);overflow:hidden}
+.entry-content{position:relative;z-index:2;width:min(720px,100%);text-align:center;margin-top:10px}
+.world-eyebrow{font-size:10px;letter-spacing:2.7px;color:#91c5d5;font-weight:750}.world-live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#70d9c0;margin-right:9px;box-shadow:0 0 14px #70d9c0}
+.entry-overline{margin:30px 0 14px;font-size:10px;letter-spacing:3px;color:#90a9c4;font-weight:700}
+.entry-content h1,.world-welcome h1{font-size:clamp(38px,6vw,68px);line-height:1.08;letter-spacing:-2.4px;margin:0;color:#f5f8ff;font-weight:750}.entry-content h1 span,.world-welcome h1 span{color:#8bd4d1}
+.entry-copy{max-width:540px;margin:22px auto 30px;color:#b2c5d9;font-size:15px;line-height:1.85}
+.im-here-button{width:176px;height:176px;border-radius:50%;border:1px solid #9be6dc;background:radial-gradient(circle at 35% 25%,#367b80,#174552 58%,#102c3e);color:#fff;box-shadow:0 0 0 10px #8bd4d11a,0 0 0 24px #8bd4d10c,0 18px 70px #0008,inset 0 1px 20px #ffffff25;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;margin:0 auto;transition:transform .3s ease,box-shadow .3s ease}
+.im-here-button:hover{transform:translateY(-5px) scale(1.035);box-shadow:0 0 0 13px #8bd4d122,0 0 0 30px #8bd4d10d,0 22px 80px #000a,inset 0 1px 20px #ffffff35}
+.im-here-button span{font-size:25px;font-weight:750;letter-spacing:-.5px}.im-here-button small{font-size:8px;letter-spacing:2px;color:#c6e9e7}
+.entry-footnote{margin:28px 0 0;color:#91a9bd;font-size:11px;letter-spacing:.5px}
+.entry-horizon{position:absolute;inset:auto 0 0;height:245px;overflow:hidden;pointer-events:none;z-index:1;background:linear-gradient(180deg,transparent,#0b1d2c 60%,#091522)}
+.horizon-moon{position:absolute;width:105px;height:105px;border-radius:50%;background:#c7e7df;opacity:.72;filter:blur(1px);left:calc(50% - 52px);top:38px;box-shadow:0 0 65px #a2e3dc88}
+.horizon-island{position:absolute;bottom:8px;width:62%;height:150px;border-radius:50% 50% 0 0;background:linear-gradient(160deg,#294f5b,#102b3c 70%);filter:drop-shadow(0 -10px 30px #72c6c333)}
+.island-one{left:-8%;transform:rotate(5deg)}.island-two{right:-16%;height:110px;width:54%;background:linear-gradient(160deg,#1c4352,#0d2638);transform:rotate(-7deg)}
+.horizon-path{position:absolute;bottom:-48px;left:calc(50% - 90px);width:180px;height:150px;border:2px solid #9adbd466;border-bottom:0;border-radius:50% 50% 0 0;box-shadow:0 0 35px #7dd8d466}
+.horizon-stars,.landscape-stars{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 12% 25%,#d8f4ff99 50%,transparent 100%),radial-gradient(1px 1px at 24% 62%,#d8f4ff99 50%,transparent 100%),radial-gradient(2px 2px at 77% 22%,#d8f4ff99 50%,transparent 100%),radial-gradient(1px 1px at 88% 48%,#d8f4ff99 50%,transparent 100%),radial-gradient(1px 1px at 66% 72%,#d8f4ff99 50%,transparent 100%),radial-gradient(2px 2px at 42% 18%,#d8f4ff99 50%,transparent 100%)}
+.virtual-world{max-width:1320px;margin:0 auto;padding:64px clamp(18px,4vw,54px) 38px}
+.world-welcome{text-align:center;margin:10px auto 34px;max-width:720px}.world-welcome h1{font-size:clamp(34px,4vw,52px);margin:15px 0}.world-welcome p{color:#a9bdd2;line-height:1.7;font-size:14px}
+.world-landscape{height:270px;position:relative;overflow:hidden;border:1px solid #35526a;border-radius:22px;background:radial-gradient(ellipse at 50% 75%,#2d7778 0,transparent 30%),linear-gradient(180deg,#101d38,#1c4960 72%,#173b49);box-shadow:0 20px 60px #0004}
+.landscape-moon{position:absolute;top:35px;left:68%;width:74px;height:74px;border-radius:50%;background:#d0e8d8;box-shadow:0 0 50px #c3f3e688}
+.landscape-ridge{position:absolute;bottom:45px;width:75%;height:150px;border-radius:50% 50% 0 0}.ridge-back{left:-10%;background:linear-gradient(145deg,#2a5967,#112c43);transform:rotate(5deg)}.ridge-front{right:-12%;height:125px;background:linear-gradient(145deg,#234d5b,#102b40);transform:rotate(-7deg)}
+.landscape-water{position:absolute;bottom:0;left:0;right:0;height:78px;background:linear-gradient(180deg,#28616b,#102a3c);opacity:.9}
+.landscape-path{position:absolute;bottom:-80px;left:43%;width:180px;height:190px;border:2px solid #a2e5d277;border-bottom:0;border-radius:50% 50% 0 0;box-shadow:0 0 32px #9de5d366}
+.landscape-caption{position:absolute;left:28px;bottom:22px;z-index:2;display:flex;flex-direction:column;gap:6px}.landscape-caption span{font-size:10px;letter-spacing:3px;color:#d7f4ef;font-weight:800}.landscape-caption small{font-size:11px;color:#c0d9e2}
+.world-section-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:48px 0 20px}.world-section-heading h2{margin:9px 0 0;font-size:25px;color:#f2f7ff}.world-section-heading>p{max-width:340px;color:#8fa9c2;font-size:12px;line-height:1.6;margin:0}
+.world-places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.world-place{position:relative;min-height:220px;padding:23px;border:1px solid #2b455c;border-radius:17px;background:linear-gradient(145deg,#14263d,#0e1b2d);overflow:hidden}
+.world-place:after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;right:-70px;bottom:-90px;background:#4b9e9b22;filter:blur(4px)}
+.place-symbol{font-size:25px;color:#9bdad4;margin-bottom:20px}.place-status{float:right;font-size:8px;letter-spacing:1.5px;color:#83a7b9;border:1px solid #35536a;border-radius:20px;padding:6px 8px}
+.world-place h3{margin:0 0 9px;font-size:18px;color:#edf5ff}.world-place p{margin:0;color:#9eb2c8;font-size:12px;line-height:1.7;max-width:300px}
+.world-bottom-note{text-align:center;color:#7795ad;font-size:11px;margin:30px auto 14px}
+.world-back-button{background:transparent;border:1px solid #314a61;border-radius:9px;color:#a9c5d8;padding:10px 14px;font-size:12px}.world-back-button:hover{background:#14283d;color:#fff}
+.account-panel{max-width:980px;margin:0 auto;padding:46px 24px 70px}.account-panel-head{margin-bottom:24px}.account-panel-head h1{font-size:30px;margin:24px 0 8px}.account-panel .user-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:800px){.world-places{grid-template-columns:repeat(2,minmax(0,1fr))}.world-section-heading{align-items:start;flex-direction:column}}
+@media(max-width:560px){.world-topbar{height:auto;min-height:70px;padding:13px 15px}.world-top-actions{gap:6px}.world-top-actions .badge{display:none}.entry-screen{min-height:calc(100vh - 70px);padding:55px 20px 190px}.entry-content h1{font-size:39px;letter-spacing:-1.5px}.entry-copy{font-size:13px}.im-here-button{width:150px;height:150px}.im-here-button span{font-size:22px}.entry-horizon{height:200px}.virtual-world{padding:42px 16px 28px}.world-landscape{height:220px}.world-section-heading{margin:36px 0 17px}.world-places{grid-template-columns:1fr}.world-place{min-height:180px}.account-panel{padding:30px 16px}.account-panel .user-grid{grid-template-columns:1fr}}
+
 </style></head><body>
 <section id="loginPanel">
   <div class="welcome-layout">
@@ -84,16 +126,45 @@
   </form>
 </section>
 <div id="userShell" class="user-shell hidden">
-  <div class="user-wrap">
-    <div class="user-head">
-      <div class="brand">◈ FAIZ <span>AI OS</span><div class="muted" style="font-size:12px;font-weight:400;margin-top:5px">PERSONAL WORKSPACE</div></div>
-      <div class="actions"><span id="userRoleBadge" class="badge">● User</span><button id="userLogoutButton" class="secondary" type="button">Log out</button></div>
+  <div class="world-topbar">
+    <div class="world-brand">◈ FAIZ <span>AI OS</span><small>THE WORLD</small></div>
+    <div class="world-top-actions"><span id="userRoleBadge" class="badge">● User</span><button id="openAccount" class="world-quiet-button" type="button">My Account</button><button id="userLogoutButton" class="world-quiet-button" type="button">Log out</button></div>
+  </div>
+  <section id="entryScreen" class="entry-screen">
+    <div class="entry-glow"></div>
+    <div class="entry-content">
+      <div class="world-eyebrow"><span class="world-live-dot"></span> YOUR SPACE IS READY</div>
+      <p class="entry-overline">WELCOME TO FAIZ AI OS</p>
+      <h1>You don't have to<br><span>face everything alone.</span></h1>
+      <p class="entry-copy">A world to share your thoughts, discover different perspectives and find people who are willing to listen.</p>
+      <button id="enterWorld" class="im-here-button" type="button"><span>I'm Here</span><small>ENTER YOUR WORLD</small></button>
+      <p class="entry-footnote">Come as you are. Take your time. You belong here.</p>
     </div>
-    <div class="user-hero">
-      <p class="muted" style="margin:0 0 8px">WELCOME TO YOUR WORKSPACE</p>
-      <h1 id="userWelcome">Hello</h1>
-      <p class="muted">Your account is connected to FAIZ AI OS. Your profile and access status are managed securely.</p>
+    <div class="entry-horizon" aria-hidden="true"><div class="horizon-moon"></div><div class="horizon-island island-one"></div><div class="horizon-island island-two"></div><div class="horizon-path"></div><div class="horizon-stars"></div></div>
+  </section>
+  <section id="virtualWorld" class="virtual-world hidden">
+    <div class="world-welcome">
+      <div class="world-eyebrow"><span class="world-live-dot"></span> YOU ARE HERE</div>
+      <h1>Welcome to <span>your world.</span></h1>
+      <p>There is no right way to be here. Explore, share, listen, or simply take a quiet moment.</p>
     </div>
+    <div class="world-landscape" aria-label="An atmospheric illustration of the FAIZ AI OS virtual world">
+      <div class="landscape-stars"></div><div class="landscape-moon"></div><div class="landscape-ridge ridge-back"></div><div class="landscape-ridge ridge-front"></div><div class="landscape-water"></div><div class="landscape-path"></div>
+      <div class="landscape-caption"><span>THE WORLD</span><small>A space for stories, perspectives and human connection</small></div>
+    </div>
+    <div class="world-section-heading"><div><span class="world-eyebrow">FIND YOUR SPACE</span><h2>Where would you like to go?</h2></div><p>Every space has its own purpose. Choose what feels right for you.</p></div>
+    <div class="world-places">
+      <article class="world-place place-sanctuary"><div class="place-symbol">✧</div><span class="place-status">COMING SOON</span><h3>The Sanctuary</h3><p>Explore shared stories and find a little comfort in knowing you're not alone.</p></article>
+      <article class="world-place place-diary"><div class="place-symbol">▤</div><span class="place-status">COMING SOON</span><h3>The Diary Room</h3><p>A personal space to write freely, reflect and keep your thoughts safe.</p></article>
+      <article class="world-place place-gathering"><div class="place-symbol">◎</div><span class="place-status">COMING SOON</span><h3>The Gathering Place</h3><p>Meet the community, exchange perspectives and support one another.</p></article>
+      <article class="world-place place-quiet"><div class="place-symbol">☾</div><span class="place-status">COMING SOON</span><h3>The Quiet Corner</h3><p>Take a pause, read quietly and be part of the world without having to speak.</p></article>
+      <article class="world-place place-conversation"><div class="place-symbol">✉</div><span class="place-status">COMING SOON</span><h3>The Conversation Room</h3><p>Have thoughtful conversations with people who choose to connect.</p></article>
+    </div>
+    <div class="world-bottom-note">You are in control of what you share. Your private thoughts stay private.</div>
+    <button id="leaveWorld" class="world-back-button" type="button">← Leave the world</button>
+  </section>
+  <section id="accountPanel" class="account-panel hidden">
+    <div class="account-panel-head"><button id="closeAccount" class="world-back-button" type="button">← Back to your world</button><h1>My Account</h1><p class="muted">Manage your account and personal access.</p></div>
     <div class="user-grid">
       <div class="user-stat"><small>Registered email</small><strong id="userEmail">—</strong></div>
       <div class="user-stat"><small>Account role</small><strong id="userRole">User</strong></div>
@@ -107,8 +178,7 @@
       <div id="userDeletionMessage" class="auth-message" role="status" aria-live="polite"></div>
       <div style="margin-top:20px"><h3>Your requests</h3><div id="userDeletionHistory" class="muted">Loading request history…</div></div>
     </div>
-    <p class="muted" style="font-size:12px;margin-top:22px">FAIZ AI OS · User workspace</p>
-  </div>
+  </section>
 </div>
 <div id="appShell" class="hidden"><aside><div class="brand">◈ FAIZ <span>AI OS</span></div><div class="sub">ADMINISTRATION</div><nav id="nav"><button class="active" data-page="dashboard">▦ Dashboard</button><button data-page="users">♙ Users</button><button data-page="deletionRequests">▣ Deletion Requests</button><button data-page="roles">⚿ Roles & Permissions</button><button data-page="ai">✧ AI Center</button><button data-page="logs">≡ Activity Logs</button><button data-page="settings">⚙ Settings</button></nav><div class="sub">FAIZ DIGITAL LABS</div></aside><main><div class="top"><div><h1 id="title">Dashboard</h1><div class="muted">FAIZ AI OS · Administration workspace</div></div><div class="top-actions"><span id="authBadge" class="badge">● Verifying admin</span><button id="refreshDashboard" class="secondary" type="button">↻ Refresh data</button><button id="logoutButton" class="secondary" type="button">Log out</button></div></div><p class="hint">Live account data is loaded from Supabase. Public registration and user sign-in are enabled; administration access remains restricted to approved admins.</p><div id="notice" class="notice" aria-live="polite"></div><section id="dashboard"><div class="grid"><div class="card"><small>Total registered users</small><strong id="statUsers">—</strong></div><div class="card"><small>Active users</small><strong id="statActive">—</strong></div><div class="card"><small>Defined roles</small><strong id="statRoles">—</strong></div><div class="card"><small>AI service</small><strong style="font-size:23px">Not connected</strong></div></div><div class="cols"><div class="panel"><h3>System overview</h3><div class="row">Frontend <span class="pill">Online</span></div><div class="row">Authentication <span class="pill">Supabase Auth</span></div><div class="row">Database <span id="databaseStatus" class="pill">Checking…</span></div><div class="row">AI engine <span class="muted">Not connected</span></div></div><div class="panel"><h3>Quick actions</h3><div class="row"><span>Manage registered users</span><button class="secondary" data-go="users">Open</button></div><div class="row"><span>Review role definitions</span><button class="secondary" data-go="roles">Open</button></div><div class="row"><span>View session activity</span><button class="secondary" data-go="logs">Open</button></div></div></div></section><section id="users" class="hidden"><div class="panel"><div class="top"><div><h3>Registered users</h3><p class="muted">Accounts created through FAIZ AI OS registration.</p></div><button id="copyRegistrationLink" class="secondary" type="button">Copy registration link</button></div><div class="tablewrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Registered</th><th>Action</th></tr></thead><tbody id="userRows"><tr><td colspan="6" class="muted">Loading registered users…</td></tr></tbody></table></div></div></section><section id="deletionRequests" class="hidden"><div class="panel"><div class="top"><div><h3>Account Deletion Requests</h3><p class="muted">Review the reason submitted by each user before approving or rejecting account deletion.</p></div><button id="refreshDeletionRequests" class="secondary" type="button">↻ Refresh requests</button></div><div class="tablewrap"><table><thead><tr><th>Submitted</th><th>User</th><th>Email</th><th>Reason</th><th>Status</th><th>Admin note</th><th>Decision</th></tr></thead><tbody id="deletionRequestRows"><tr><td colspan="7" class="muted">Loading requests…</td></tr></tbody></table></div></div></section><section id="roles" class="hidden"><div class="panel"><h3>Current access model</h3><div class="row"><div><b>Admin</b><div class="muted">Verified against the private administrator allowlist.</div></div><span class="pill">Restricted</span></div><div class="row"><div><b>User</b><div class="muted">Created through public registration; can access their own account profile.</div></div><span class="pill">Standard</span></div><p class="hint">Public registration always creates a standard user. Administrator access is controlled separately in the private database allowlist and cannot be granted by changing a public profile field.</p><p class="muted">Granular permissions for additional roles will be added after the core user lifecycle is tested.</p></div></section><section id="ai" class="hidden"><div class="panel"><h3>AI Control Center</h3><div class="row">AI Chat <span class="muted">Planned</span></div><div class="row">Document Reader <span class="muted">Planned</span></div><div class="row">Agent Management <span class="muted">Planned</span></div><p class="hint">No AI API or local model is connected. This page is a design placeholder.</p></div></section><section id="logs" class="hidden"><div class="panel"><h3>Current session activity</h3><p class="muted">These entries are temporary and reset when the page reloads. Persistent audit logging is a separate next-stage feature.</p><div id="logRows"></div></div></section><section id="settings" class="hidden"><div class="panel"><h3>Application settings</h3><label class="field">Workspace name<input id="workspace" value="Faiz Digital Labs" maxlength="60"></label><button id="saveSettings" class="primary">Save in this tab</button><p class="muted">This setting is temporary and resets when the page reloads.</p></div></section><footer>FAIZ AI OS v1.2 · Supabase authentication · Account lifecycle.</footer></main></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script><script>(()=>{const root=document;
 const SUPABASE_URL='https://pmrsjjoegkjqitfjdlvq.supabase.co';
@@ -184,7 +254,9 @@ async function verifySession(){
   }
   $('appShell').classList.add('hidden');
   $('userShell').classList.remove('hidden');
-  $('userWelcome').textContent='Hello, '+(profile.name||'there');
+  $('entryScreen').classList.remove('hidden');
+  $('virtualWorld').classList.add('hidden');
+  $('accountPanel').classList.add('hidden');
   $('userEmail').textContent=profile.email||user.email||'—';
   $('userRole').textContent=profile.role||'user';
   $('userRoleBadge').textContent='● '+(profile.role||'user');
@@ -391,6 +463,28 @@ $('signupForm').addEventListener('submit',async e=>{
   authMode('login');
   $('loginEmail').value=email;
   $('loginError').textContent='Registration received. Check your email and confirm your address before signing in.';
+});
+$('enterWorld').addEventListener('click',()=>{
+  $('entryScreen').classList.add('hidden');
+  $('accountPanel').classList.add('hidden');
+  $('virtualWorld').classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+$('leaveWorld').addEventListener('click',()=>{
+  $('virtualWorld').classList.add('hidden');
+  $('entryScreen').classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+$('openAccount').addEventListener('click',()=>{
+  $('entryScreen').classList.add('hidden');
+  $('virtualWorld').classList.add('hidden');
+  $('accountPanel').classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+$('closeAccount').addEventListener('click',()=>{
+  $('accountPanel').classList.add('hidden');
+  $('virtualWorld').classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
 });
 $('userLogoutButton').addEventListener('click',async()=>{const {error}=await sb.auth.signOut({scope:'local'});if(error){msg('Logout failed: '+error.message);return;}currentUser=null;showLogin('You have been signed out.');});
 renderLogs();initAuth()})();</script></body></html>
