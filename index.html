@@ -581,6 +581,20 @@ $('signupForm').addEventListener('submit',async e=>{
   $('loginEmail').value=email;
   $('loginError').textContent='Registration received. Check your email and confirm your address before signing in.';
 });
+function playInterfaceSound(){
+  if(localStorage.getItem('faizai_ui_sound')==='off')return;
+  try{
+    const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;
+    const ctx=new AudioCtx(),osc=ctx.createOscillator(),gain=ctx.createGain(),now=ctx.currentTime;
+    osc.type='sine';osc.frequency.setValueAtTime(760,now);osc.frequency.exponentialRampToValueAtTime(520,now+.055);
+    gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.012,now+.012);gain.gain.exponentialRampToValueAtTime(.0001,now+.075);
+    osc.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+.09);
+    window.setTimeout(()=>ctx.close().catch(()=>{}),180);
+  }catch(e){/* Interface audio is optional. */}
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('button,[role="button"]')&&!e.target.closest('[data-water-style]'))playInterfaceSound();
+});
 function playWaterSound(style=localStorage.getItem('faizai_water_style')||'droplet',force=false){
   if(!force&&localStorage.getItem('faizai_water_sound')==='off')return;
   try{
