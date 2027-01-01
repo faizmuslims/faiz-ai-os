@@ -82,6 +82,11 @@
 @media(max-width:800px){.world-places{grid-template-columns:repeat(2,minmax(0,1fr))}.world-section-heading{align-items:start;flex-direction:column}}
 @media(max-width:560px){.world-topbar{height:auto;min-height:70px;padding:13px 15px}.world-top-actions{gap:6px}.world-top-actions .badge{display:none}.entry-screen{min-height:calc(100vh - 70px);padding:55px 20px 190px}.entry-content h1{font-size:39px;letter-spacing:-1.5px}.entry-copy{font-size:13px}.im-here-button{width:150px;height:150px}.im-here-button span{font-size:22px}.entry-horizon{height:200px}.virtual-world{padding:42px 16px 28px}.world-landscape{height:220px}.world-section-heading{margin:36px 0 17px}.world-places{grid-template-columns:1fr}.world-place{min-height:180px}.account-panel{padding:30px 16px}.account-panel .user-grid{grid-template-columns:1fr}}
 
+/* Expanded account centre */
+.account-heading-row{display:flex;justify-content:space-between;align-items:center;gap:20px}.account-heading-row h1{margin:10px 0 6px!important}.account-avatar{width:66px;height:66px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(145deg,#285c69,#17334c);border:1px solid #76c9c2;color:#fff;font-size:25px;font-weight:800;box-shadow:0 12px 35px #0005}
+.account-overview{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:20px 23px;border:1px solid #315064;border-radius:16px;background:linear-gradient(110deg,#142b40,#102033);margin-bottom:20px}.account-overview>div{display:grid;gap:5px}.account-overview small,.account-info-grid small{font-size:10px;letter-spacing:1.5px;color:#8ba9bd}.account-overview strong{font-size:19px;color:#f4f8ff}.account-overview span:not(.account-active){font-size:12px;color:#9db4c9}.account-active{font-size:12px;color:#9ce0c8}.account-active i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#70d9a9;margin-right:7px}
+.account-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;align-items:start}.account-tabs{display:grid;gap:7px;padding:10px;background:#0e1b2a;border:1px solid #263f54;border-radius:15px}.account-tab{display:flex;align-items:center;gap:11px;text-align:left;padding:13px 12px;border:1px solid transparent;border-radius:10px;background:transparent;color:#a9bfd1;font-size:13px}.account-tab:hover,.account-tab.active{background:#193449;border-color:#315b68;color:#effbff}.account-content{min-width:0;padding:25px;background:#111f30;border:1px solid #2a4358;border-radius:15px}.account-section h2{font-size:23px;margin:10px 0 7px;color:#f1f6ff}.account-section>p{line-height:1.65}.account-section .field{margin-top:22px}.account-section .field input,.account-section .field select{display:block;width:100%;margin-top:7px;padding:12px;background:#0a1624;color:#f3f7ff;border:1px solid #365169;border-radius:9px}.account-help{font-size:12px;color:#8fa9bd;line-height:1.65;margin:9px 0 17px}.account-info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:26px;padding-top:20px;border-top:1px solid #2a4054}.account-info-grid>div{display:grid;gap:7px;min-width:0}.account-info-grid strong{font-size:13px;overflow-wrap:anywhere;color:#e1edf7}.setting-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 0;border-bottom:1px solid #2a4054}.setting-row>div{display:grid;gap:5px}.setting-row strong{font-size:14px;color:#e8f1f9}.setting-row small{font-size:12px;line-height:1.5;color:#91a9bd}.account-lock{font-size:11px;color:#9ce0c8;white-space:nowrap}.switch{position:relative;display:inline-flex;width:43px;height:24px;flex-shrink:0}.switch input{opacity:0;width:0;height:0}.switch span{position:absolute;inset:0;border-radius:20px;background:#33475b;cursor:pointer;transition:.2s}.switch span:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;border-radius:50%;background:#dce8f2;transition:.2s}.switch input:checked+span{background:#287b78}.switch input:checked+span:before{transform:translateX(19px);background:white}.account-danger-zone{margin-top:22px;padding:18px;border:1px solid #67404a;background:#261b28;border-radius:12px}.account-danger-zone h3{margin:0 0 8px;color:#ffd9df}.account-danger-zone .field textarea{display:block;width:100%;margin-top:8px;padding:12px;background:#171723;color:#fff;border:1px solid #67404a;border-radius:9px;resize:vertical}.account-danger-zone .field{display:block;margin:18px 0;color:#e6cdd2}
+@media(max-width:760px){.account-layout{grid-template-columns:1fr}.account-tabs{display:flex;overflow-x:auto}.account-tab{white-space:nowrap}.account-content{padding:18px}.account-info-grid{grid-template-columns:1fr}.account-overview{align-items:flex-start;flex-direction:column}}
 </style></head><body>
 <section id="loginPanel">
   <div class="welcome-layout">
@@ -164,19 +169,55 @@
     <button id="leaveWorld" class="world-back-button" type="button">← Leave the world</button>
   </section>
   <section id="accountPanel" class="account-panel hidden">
-    <div class="account-panel-head"><button id="closeAccount" class="world-back-button" type="button">← Back to your world</button><h1>My Account</h1><p class="muted">Manage your account and personal access.</p></div>
-    <div class="user-grid">
-      <div class="user-stat"><small>Registered email</small><strong id="userEmail">—</strong></div>
-      <div class="user-stat"><small>Account role</small><strong id="userRole">User</strong></div>
-      <div class="user-stat"><small>Account status</small><strong id="userStatus">Active</strong></div>
+    <div class="account-panel-head"><button id="closeAccount" class="world-back-button" type="button">← Back to your world</button><div class="account-heading-row"><div><span class="world-eyebrow">YOUR PERSONAL SPACE</span><h1>My Account</h1><p class="muted">Make this space feel comfortable, safe and yours.</p></div><div class="account-avatar" id="accountAvatar">U</div></div></div>
+    <div class="account-overview">
+      <div><small>ACCOUNT</small><strong id="accountNickname">Member</strong><span id="accountEmail">—</span></div>
+      <span class="account-active"><i></i> Active member</span>
     </div>
-    <div class="panel" style="margin-top:20px">
-      <h3>Request Account Deletion</h3>
-      <p class="muted">Your account will not be deleted immediately. Submit your reason for review by the administrator. Your access remains active while the request is pending.</p>
-      <label class="field">Reason for leaving<textarea id="deletionReason" rows="4" maxlength="2000" placeholder="Please explain why you want to close your account. (At least 10 characters)"></textarea></label>
-      <button id="submitDeletionRequest" class="danger" type="button">Submit Deletion Request</button>
-      <div id="userDeletionMessage" class="auth-message" role="status" aria-live="polite"></div>
-      <div style="margin-top:20px"><h3>Your requests</h3><div id="userDeletionHistory" class="muted">Loading request history…</div></div>
+    <div class="account-layout">
+      <nav class="account-tabs" aria-label="Account settings">
+        <button class="account-tab active" data-account-tab="profile" type="button">♙ <span>My Profile</span></button>
+        <button class="account-tab" data-account-tab="preferences" type="button">✧ <span>Preferences</span></button>
+        <button class="account-tab" data-account-tab="privacy" type="button">◈ <span>Privacy & Safety</span></button>
+        <button class="account-tab" data-account-tab="security" type="button">⚿ <span>Login & Security</span></button>
+        <button class="account-tab" data-account-tab="deletion" type="button">⌫ <span>Account Requests</span></button>
+      </nav>
+      <div class="account-content">
+        <section class="account-section" data-account-section="profile">
+          <div class="account-section-title"><div><span class="world-eyebrow">YOUR IDENTITY</span><h2>Profile details</h2><p class="muted">Choose how other members recognise you in the community.</p></div></div>
+          <label class="field">Public nickname<input id="accountNicknameInput" maxlength="32" placeholder="Choose a nickname"></label>
+          <p class="account-help">Your nickname is your public identity. Your registered email is never shown on community posts.</p>
+          <button id="saveNickname" class="primary" type="button">Save nickname</button><div id="nicknameMessage" class="auth-message" role="status"></div>
+          <div class="account-info-grid"><div><small>Registered email</small><strong id="userEmail">—</strong></div><div><small>Account role</small><strong id="userRole">User</strong></div><div><small>Account status</small><strong id="userStatus">Active</strong></div></div>
+        </section>
+        <section class="account-section hidden" data-account-section="preferences">
+          <span class="world-eyebrow">YOUR EXPERIENCE</span><h2>Preferences</h2><p class="muted">Adjust how FAIZ AI OS feels and sounds when you visit.</p>
+          <label class="field">Display language<select id="prefLanguage"><option value="both">Bahasa Melayu + English</option><option value="ms">Bahasa Melayu</option><option value="en">English</option></select></label>
+          <div class="setting-row"><div><strong>Water ambience</strong><small>Play a gentle water sound when entering your world.</small></div><label class="switch"><input id="prefWaterSound" type="checkbox"><span></span></label></div>
+          <div class="setting-row"><div><strong>Interface sound</strong><small>Enable soft interaction sounds.</small></div><label class="switch"><input id="prefUiSound" type="checkbox"><span></span></label></div>
+          <button id="previewWaterSound" class="secondary" type="button">▶ Preview water sound</button><div id="preferencesMessage" class="auth-message" role="status"></div>
+        </section>
+        <section class="account-section hidden" data-account-section="privacy">
+          <span class="world-eyebrow">YOUR BOUNDARIES</span><h2>Privacy & safety</h2><p class="muted">Your comfort matters. These controls are personal preferences for this device.</p>
+          <div class="setting-row"><div><strong>Private by default</strong><small>Your diary and personal notes should never appear in the public community.</small></div><span class="account-lock">Always on</span></div>
+          <div class="setting-row"><div><strong>Show my nickname on my profile</strong><small>Control whether your nickname appears on your member profile.</small></div><label class="switch"><input id="prefProfileVisible" type="checkbox" checked><span></span></label></div>
+          <div class="account-help">Community privacy controls will be connected to the publishing and profile system as those modules are built. Never include your email, address or other sensitive details in public posts.</div>
+        </section>
+        <section class="account-section hidden" data-account-section="security">
+          <span class="world-eyebrow">ACCOUNT PROTECTION</span><h2>Login & security</h2><p class="muted">Manage access to your FAIZ AI OS account.</p>
+          <div class="setting-row"><div><strong>Email address</strong><small id="securityEmail">—</small></div><span class="account-lock">Verified by sign-in</span></div>
+          <div class="setting-row"><div><strong>Password</strong><small>Request a secure password reset link by email.</small></div><button id="sendPasswordReset" class="secondary" type="button">Send reset link</button></div>
+          <div id="securityMessage" class="auth-message" role="status"></div>
+        </section>
+        <section class="account-section hidden" data-account-section="deletion">
+          <span class="world-eyebrow">YOUR ACCOUNT, YOUR CHOICE</span><h2>Account requests</h2><p class="muted">If you decide to leave, submit a request for administrator review. Your account remains active while it is pending.</p>
+          <div class="account-danger-zone"><h3>Request account deletion</h3><p class="muted">Tell us why you want to close your account. An administrator will review your request before any action is taken.</p>
+          <label class="field">Reason for leaving<textarea id="deletionReason" rows="4" maxlength="2000" placeholder="Please explain why you want to close your account. (At least 10 characters)"></textarea></label>
+          <button id="submitDeletionRequest" class="danger" type="button">Submit Deletion Request</button>
+          <div id="userDeletionMessage" class="auth-message" role="status" aria-live="polite"></div>
+          <div style="margin-top:20px"><h3>Your requests</h3><div id="userDeletionHistory" class="muted">Loading request history…</div></div></div>
+        </section>
+      </div>
     </div>
   </section>
 </div>
@@ -464,7 +505,22 @@ $('signupForm').addEventListener('submit',async e=>{
   $('loginEmail').value=email;
   $('loginError').textContent='Registration received. Check your email and confirm your address before signing in.';
 });
+function playWaterSound(){
+  if(localStorage.getItem('faizai_water_sound')==='off')return;
+  try{
+    const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;
+    const ctx=new AudioCtx();const duration=2.1;const length=Math.floor(ctx.sampleRate*duration);
+    const buffer=ctx.createBuffer(1,length,ctx.sampleRate);const data=buffer.getChannelData(0);
+    for(let i=0;i<length;i++){const fade=Math.min(1,i/(ctx.sampleRate*.12),((length-i)/(ctx.sampleRate*.45)));data[i]=(Math.random()*2-1)*Math.max(0,fade);}
+    const source=ctx.createBufferSource();source.buffer=buffer;
+    const low=ctx.createBiquadFilter();low.type='lowpass';low.frequency.value=1250;
+    const high=ctx.createBiquadFilter();high.type='highpass';high.frequency.value=150;
+    const gain=ctx.createGain();gain.gain.setValueAtTime(.0001,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.13,ctx.currentTime+.22);gain.gain.setValueAtTime(.10,ctx.currentTime+1.1);gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+duration);
+    source.connect(low);low.connect(high);high.connect(gain);gain.connect(ctx.destination);source.start();source.stop(ctx.currentTime+duration);source.onended=()=>ctx.close();
+  }catch(e){/* Audio is optional; the world remains usable if unavailable. */}
+}
 $('enterWorld').addEventListener('click',()=>{
+  playWaterSound();
   $('entryScreen').classList.add('hidden');
   $('accountPanel').classList.add('hidden');
   $('virtualWorld').classList.remove('hidden');
@@ -475,11 +531,46 @@ $('leaveWorld').addEventListener('click',()=>{
   $('entryScreen').classList.remove('hidden');
   window.scrollTo({top:0,behavior:'smooth'});
 });
+function loadAccountPreferences(){
+  $('prefLanguage').value=localStorage.getItem('faizai_language')||'both';
+  $('prefWaterSound').checked=localStorage.getItem('faizai_water_sound')!=='off';
+  $('prefUiSound').checked=localStorage.getItem('faizai_ui_sound')!=='off';
+  $('prefProfileVisible').checked=localStorage.getItem('faizai_profile_visible')!=='off';
+  const meta=currentUser?.user_metadata||{};
+  const nickname=meta.display_nickname||meta.full_name||currentUser?.email?.split('@')[0]||'Member';
+  $('accountNicknameInput').value=meta.display_nickname||meta.full_name||'';
+  $('accountNickname').textContent=nickname;$('accountAvatar').textContent=(nickname.trim()[0]||'U').toUpperCase();
+  $('accountEmail').textContent=currentUser?.email||'';
+  $('securityEmail').textContent=currentUser?.email||'';
+}
+function showAccountTab(tab){
+  root.querySelectorAll('[data-account-tab]').forEach(b=>b.classList.toggle('active',b.dataset.accountTab===tab));
+  root.querySelectorAll('[data-account-section]').forEach(p=>p.classList.toggle('hidden',p.dataset.accountSection!==tab));
+}
+root.querySelectorAll('[data-account-tab]').forEach(b=>b.addEventListener('click',()=>showAccountTab(b.dataset.accountTab)));
+$('saveNickname').addEventListener('click',async()=>{
+  const value=$('accountNicknameInput').value.trim();const out=$('nicknameMessage');
+  if(value.length<2){out.textContent='Please enter a nickname with at least 2 characters.';return;}
+  if(!currentUser){out.textContent='Please sign in again.';return;}
+  $('saveNickname').disabled=true;out.textContent='Saving…';
+  const {data,error}=await sb.auth.updateUser({data:{display_nickname:value}});
+  $('saveNickname').disabled=false;
+  if(error){out.textContent='Could not save nickname: '+error.message;return;}
+  currentUser=data.user||currentUser;loadAccountPreferences();out.textContent='Your nickname has been saved.';
+});
+$('prefLanguage').addEventListener('change',e=>{localStorage.setItem('faizai_language',e.target.value);$('preferencesMessage').textContent='Language preference saved on this device. Interface translation will be rolled out with the language module.';});
+$('prefWaterSound').addEventListener('change',e=>{localStorage.setItem('faizai_water_sound',e.target.checked?'on':'off');$('preferencesMessage').textContent='Water ambience preference saved.';});
+$('prefUiSound').addEventListener('change',e=>{localStorage.setItem('faizai_ui_sound',e.target.checked?'on':'off');$('preferencesMessage').textContent='Interface sound preference saved.';});
+$('prefProfileVisible').addEventListener('change',e=>{localStorage.setItem('faizai_profile_visible',e.target.checked?'on':'off');$('preferencesMessage').textContent='Preference saved on this device. Public profile visibility will be connected when community profiles launch.';});
+$('previewWaterSound').addEventListener('click',()=>{playWaterSound();$('preferencesMessage').textContent='Playing a short water ambience preview.';});
+$('sendPasswordReset').addEventListener('click',async()=>{
+  const out=$('securityMessage');$('sendPasswordReset').disabled=true;out.textContent='Sending reset link…';
+  const {error}=await sb.auth.resetPasswordForEmail(currentUser.email,{redirectTo:window.location.origin+window.location.pathname});
+  $('sendPasswordReset').disabled=false;out.textContent=error?'Could not send reset link: '+error.message:'Password reset link sent. Please check your email.';
+});
 $('openAccount').addEventListener('click',()=>{
-  $('entryScreen').classList.add('hidden');
-  $('virtualWorld').classList.add('hidden');
-  $('accountPanel').classList.remove('hidden');
-  window.scrollTo({top:0,behavior:'smooth'});
+  $('entryScreen').classList.add('hidden');$('virtualWorld').classList.add('hidden');$('accountPanel').classList.remove('hidden');
+  loadAccountPreferences();showAccountTab('profile');window.scrollTo({top:0,behavior:'smooth'});
 });
 $('closeAccount').addEventListener('click',()=>{
   $('accountPanel').classList.add('hidden');
