@@ -694,7 +694,7 @@ $('profilePhotoInput').addEventListener('change',async e=>{
   const file=e.target.files?.[0];const out=$('profilePhotoMessage');if(!file)return;
   if(!['image/jpeg','image/png','image/webp'].includes(file.type)){out.textContent='Please choose a JPG, PNG or WEBP image.';e.target.value='';return;}
   if(file.size>5*1024*1024){out.textContent='The image must be 5 MB or smaller.';e.target.value='';return;}
-  const {data:existingProfile,error:profileLookupError}=await sb.from('member_profiles').select('user_id').eq('user_id',currentUser.id).maybeSingle();
+  const {data:existingProfile,error:profileLookupError}=await sb.from('member_profiles').select('user_id,avatar_path').eq('user_id',currentUser.id).maybeSingle();
   if(profileLookupError||!existingProfile){out.textContent='Please save your profile details before uploading a profile picture.';e.target.value='';return;}
   const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
   const path=currentUser.id+'/'+Date.now()+'.'+ext;out.textContent='Uploading photo…';
@@ -704,6 +704,7 @@ $('profilePhotoInput').addEventListener('change',async e=>{
     user_id:currentUser.id,avatar_path:path,updated_at:new Date().toISOString()
   },{onConflict:'user_id'});
   if(profileError){await sb.storage.from('faiz-avatars').remove([path]);out.textContent='Photo uploaded but profile could not be updated: '+profileError.message;return;}
+  if(existingProfile.avatar_path&&existingProfile.avatar_path!==path)await sb.storage.from('faiz-avatars').remove([existingProfile.avatar_path]);
   await loadAccountPreferences();out.textContent='Profile picture updated.';
 });
 $('prefLanguage').addEventListener('change',e=>{localStorage.setItem('faizai_language',e.target.value);$('preferencesMessage').textContent='Language preference saved on this device. Interface translation will be rolled out with the language module.';});
