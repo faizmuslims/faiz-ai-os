@@ -632,6 +632,7 @@ function loadAccountPreferences(){
   $('phoneInput').value=meta.phone_number||'';
   $('profileEmailInput').value=currentUser?.email||'';
   $('accountNickname').textContent=nickname;
+  $('accountAvatar').textContent=(nickname.trim()[0]||'U').toUpperCase();
   $('profilePhotoInitial').textContent=(nickname.trim()[0]||'U').toUpperCase();
   if(meta.avatar_url){$('profilePhotoPreview').src=meta.avatar_url;$('profilePhotoPreview').classList.remove('hidden');$('profilePhotoInitial').classList.add('hidden');}
   else{$('profilePhotoPreview').removeAttribute('src');$('profilePhotoPreview').classList.add('hidden');$('profilePhotoInitial').classList.remove('hidden');}
@@ -649,16 +650,18 @@ $('saveProfileDetails').addEventListener('click',async()=>{
   const out=$('nicknameMessage');
   if(legalName.length<2){out.textContent='Please enter your full name as shown on your IC.';return;}
   if(nickname.length<2){out.textContent='Please enter a public nickname with at least 2 characters.';return;}
-  if(!newEmail||!/^\\S+@\\S+\\.\\S+$/.test(newEmail)){out.textContent='Please enter a valid email address.';return;}
+  if(!newEmail||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(newEmail)){out.textContent='Please enter a valid email address.';return;}
   if(!currentUser){out.textContent='Please sign in again.';return;}
   $('saveProfileDetails').disabled=true;out.textContent='Saving profile…';
+  const emailChanged=newEmail.toLowerCase()!==String(currentUser.email||'').toLowerCase();
   const attrs={data:{legal_name:legalName,full_name:legalName,display_nickname:nickname,gender,phone_number:phone}};
-  if(newEmail.toLowerCase()!==String(currentUser.email||'').toLowerCase())attrs.email=newEmail;
+  if(emailChanged)attrs.email=newEmail;
   const {data,error}=await sb.auth.updateUser(attrs);
   $('saveProfileDetails').disabled=false;
   if(error){out.textContent='Could not save profile: '+error.message;return;}
   currentUser=data.user||currentUser;loadAccountPreferences();
-  out.textContent=attrs.email?'Profile saved. Please confirm the new email address through the verification message sent to your inbox.':'Your profile details have been saved.';
+  if(emailChanged)$('profileEmailInput').value=newEmail;
+  out.textContent=emailChanged?'Profile saved. Please confirm the new email address through the verification message sent to your inbox.':'Your profile details have been saved.';
 });
 $('profilePhotoInput').addEventListener('change',async e=>{
   const file=e.target.files?.[0];const out=$('profilePhotoMessage');if(!file)return;
