@@ -439,7 +439,7 @@ function msg(t){$('notice').textContent=t;setTimeout(()=>{if($('notice').textCon
 async function loadUserDeletionRequests(){
   const el=$('userDeletionHistory');
   const {data,error}=await sb.from('account_deletion_requests')
-    .select('id,reason,status,created_at,admin_note,reviewed_at')
+    .select('id,reason,status,created_at,admin_note,reviewed_at,scheduled_for,deleted_at')
     .eq('user_id',currentUser.id)
     .order('created_at',{ascending:false});
   if(error){el.textContent='Could not load request history: '+error.message;return;}
@@ -450,8 +450,9 @@ async function loadUserDeletionRequests(){
     const details=document.createElement('div');
     const status=document.createElement('b');status.textContent=r.status.toUpperCase();
     const reason=document.createElement('div');reason.textContent=r.reason;reason.style.marginTop='6px';
-    const date=document.createElement('small');date.className='muted';date.textContent=new Date(r.created_at).toLocaleString();date.style.display='block';date.style.marginTop='6px';
+    const date=document.createElement('small');date.className='muted';date.textContent='Submitted: '+new Date(r.created_at).toLocaleString();date.style.display='block';date.style.marginTop='6px';
     details.append(status,reason,date);
+    if(r.scheduled_for){const scheduled=document.createElement('small');scheduled.className='muted';scheduled.textContent=r.deleted_at?'Deleted: '+new Date(r.deleted_at).toLocaleString():'Scheduled for deletion: '+new Date(r.scheduled_for).toLocaleString();scheduled.style.display='block';scheduled.style.marginTop='5px';details.append(scheduled);}
     if(r.admin_note){const note=document.createElement('div');note.className='muted';note.textContent='Admin note: '+r.admin_note;note.style.marginTop='6px';details.append(note);}
     item.append(details);el.append(item);
   });
@@ -488,7 +489,7 @@ async function loadDeletionRequests(){
   const el=$('deletionRequestRows');
   if(!el)return;
   const {data,error}=await sb.from('account_deletion_requests')
-    .select('id,user_id,user_name,user_email,reason,status,created_at,admin_note')
+    .select('id,user_id,user_name,user_email,reason,status,created_at,admin_note,scheduled_for,deleted_at')
     .order('created_at',{ascending:false});
   if(error){el.replaceChildren();const tr=document.createElement('tr');const td=document.createElement('td');td.colSpan=7;td.textContent='Could not load deletion requests: '+error.message;tr.append(td);el.append(tr);return;}
   deletionRequests=data||[];
@@ -503,12 +504,14 @@ function renderDeletionRequests(){
     values.forEach(v=>{const td=document.createElement('td');td.textContent=String(v??'');td.style.whiteSpace='pre-wrap';tr.append(td);});
     const td=document.createElement('td');
     if(r.status==='pending'){
-      const approve=document.createElement('button');approve.className='danger';approve.textContent='Approve & Delete';
+      const approve=document.createElement('button');approve.className='danger';approve.textContent='Approve · 24h wait';
       const reject=document.createElement('button');reject.className='secondary';reject.textContent='Reject';reject.style.marginLeft='6px';
       approve.addEventListener('click',()=>reviewDeletionRequest(r,'approve',approve,reject));
       reject.addEventListener('click',()=>reviewDeletionRequest(r,'reject',approve,reject));
       td.append(approve,reject);
-    }else{td.textContent='Reviewed';}
+    }else if(r.status==='approved'&&r.deleted_at){td.textContent='Deleted '+new Date(r.deleted_at).toLocaleString();}
+    else if(r.status==='approved'&&r.scheduled_for){td.textContent='Scheduled: '+new Date(r.scheduled_for).toLocaleString();}
+    else{td.textContent='Reviewed';}
     tr.append(td);el.append(tr);
   });
 }
@@ -524,7 +527,7 @@ async function reviewDeletionRequest(request,decision,approve,reject){
   await loadDeletionRequests();
   await loadDashboard();
   await loadUsers();
-  msg(decision==='approve'?'Account deleted and request recorded.':'Deletion request rejected.');
+  msg(decision==='approve'?'Deletion approved. The account remains active for 24 hours, then scheduled processing will remove it.':'Deletion request rejected.');
 }
 $('submitDeletionRequest').addEventListener('click',submitDeletionRequest);
 $('refreshDeletionRequests').addEventListener('click',loadDeletionRequests);
