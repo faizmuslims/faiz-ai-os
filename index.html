@@ -120,6 +120,22 @@
 @keyframes spark-pulse{0%,100%{opacity:.35;scale:.7}50%{opacity:1;scale:1.5}}
 @media(max-width:780px){.welcome-layout{grid-template-columns:1fr}.welcome-brand-world{padding:30px 28px 24px}.welcome-world-art{height:225px}.welcome-globe{width:165px;height:165px}.welcome-world-stats{justify-content:center}.welcome-brand-world .welcome-foot{margin-top:20px}.welcome-brand-world h1{font-size:38px}}
 @media(max-width:420px){.welcome-world-art{height:205px}.float-card{padding:8px 9px}.float-card small{font-size:8px}.float-share{left:-2%}.float-listen{right:-2%}.float-connect{left:0}.welcome-world-stats{gap:9px}.welcome-world-stats span{font-size:7px;letter-spacing:.8px}}
+
+.profile-photo-editor{display:flex;align-items:center;gap:18px;padding:18px;margin:20px 0;border:1px solid #29485b;border-radius:15px;background:#0d1c2b}
+.profile-photo-preview{width:86px;height:86px;flex:0 0 86px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(145deg,#28616b,#17334c);border:2px solid #6fc6bd;color:#fff;font-size:30px;font-weight:800}
+.profile-photo-preview img{width:100%;height:100%;object-fit:cover}
+.profile-upload-label{display:inline-flex;align-items:center;padding:9px 13px;border-radius:9px;cursor:pointer}
+.profile-fields-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.profile-field-wide{grid-column:1/-1}
+.water-sound-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.water-sound-choice{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-height:145px;padding:15px;text-align:left;background:#102437;border:1px solid #2b4b60;border-radius:13px;color:#e7f3fa}
+.water-sound-choice.active{border-color:#78cfc2;background:linear-gradient(145deg,#15394a,#102437);box-shadow:0 0 0 1px #78cfc255}
+.sound-choice-icon{font-size:24px;color:#9de4d9}
+.water-sound-choice strong{font-size:13px}
+.water-sound-choice small{font-size:11px;color:#9db5c7;line-height:1.45}
+.sound-choice-action{margin-top:auto;font-size:10px;letter-spacing:.5px;color:#8ed8ce;font-weight:700}
+.required-mark{font-size:10px;color:#ff9c9c;letter-spacing:.5px;margin-left:6px}
+@media(max-width:700px){.profile-fields-grid{grid-template-columns:1fr}.profile-field-wide{grid-column:auto}.water-sound-options{grid-template-columns:1fr}.profile-photo-editor{align-items:flex-start}}
 </style></head><body>
 <section id="loginPanel">
   <div class="welcome-layout">
@@ -226,18 +242,29 @@
       </nav>
       <div class="account-content">
         <section class="account-section" data-account-section="profile">
-          <div class="account-section-title"><div><span class="world-eyebrow">YOUR IDENTITY</span><h2>Profile details</h2><p class="muted">Choose how other members recognise you in the community.</p></div></div>
-          <label class="field">Public nickname<input id="accountNicknameInput" maxlength="32" placeholder="Choose a nickname"></label>
-          <p class="account-help">Your nickname is your public identity. Your registered email is never shown on community posts.</p>
-          <button id="saveNickname" class="primary" type="button">Save nickname</button><div id="nicknameMessage" class="auth-message" role="status"></div>
-          <div class="account-info-grid"><div><small>Registered email</small><strong id="userEmail">—</strong></div><div><small>Account role</small><strong id="userRole">User</strong></div><div><small>Account status</small><strong id="userStatus">Active</strong></div></div>
+          <div class="account-section-title"><div><span class="world-eyebrow">YOUR IDENTITY</span><h2>Profile details</h2><p class="muted">Your personal details stay private unless you choose to share them.</p></div></div>
+          <div class="profile-photo-editor"><div class="profile-photo-preview"><img id="profilePhotoPreview" alt="Profile photo" class="hidden"><span id="profilePhotoInitial">U</span></div><div><strong>Profile picture</strong><p class="account-help">JPG, PNG or WEBP. Maximum 5 MB.</p><label class="secondary profile-upload-label" for="profilePhotoInput">Choose photo</label><input id="profilePhotoInput" type="file" accept="image/png,image/jpeg,image/webp" class="hidden"><div id="profilePhotoMessage" class="auth-message" role="status"></div></div></div>
+          <div class="profile-fields-grid">
+            <label class="field">Full name (as shown on your IC)<input id="legalNameInput" maxlength="120" autocomplete="name" placeholder="Enter your full legal name"></label>
+            <label class="field">Public nickname<input id="accountNicknameInput" maxlength="32" placeholder="Choose a nickname"></label>
+            <label class="field">Gender<select id="genderInput"><option value="">Prefer not to say</option><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select></label>
+            <label class="field">Phone number<input id="phoneInput" type="tel" maxlength="25" autocomplete="tel" placeholder="+60 1X-XXXX XXXX"></label>
+            <label class="field profile-field-wide">Email address<input id="profileEmailInput" type="email" autocomplete="email" placeholder="name@example.com"></label>
+          </div>
+          <p class="account-help">Your registered email is never shown on community posts. Changing your email requires confirmation through your inbox. We are collecting your name as printed on your IC, not your IC number.</p>
+          <button id="saveProfileDetails" class="primary" type="button">Save profile details</button><div id="nicknameMessage" class="auth-message" role="status"></div>
+          <div class="account-info-grid"><div><small>Account role</small><strong id="userRole">User</strong></div><div><small>Account status</small><strong id="userStatus">Active</strong></div></div>
         </section>
         <section class="account-section hidden" data-account-section="preferences">
           <span class="world-eyebrow">YOUR EXPERIENCE</span><h2>Preferences</h2><p class="muted">Adjust how FAIZ AI OS feels and sounds when you visit.</p>
           <label class="field">Display language<select id="prefLanguage"><option value="both">Bahasa Melayu + English</option><option value="ms">Bahasa Melayu</option><option value="en">English</option></select></label>
           <div class="setting-row"><div><strong>Water ambience</strong><small>Play a gentle water sound when entering your world.</small></div><label class="switch"><input id="prefWaterSound" type="checkbox"><span></span></label></div>
           <div class="setting-row"><div><strong>Interface sound</strong><small>Enable soft interaction sounds.</small></div><label class="switch"><input id="prefUiSound" type="checkbox"><span></span></label></div>
-          <button id="previewWaterSound" class="secondary" type="button">▶ Preview water sound</button><div id="preferencesMessage" class="auth-message" role="status"></div>
+          <div class="water-sound-options" aria-label="Choose a water ambience">
+            <button class="water-sound-choice" data-water-style="droplet" type="button"><span class="sound-choice-icon">◦</span><strong>Soft droplets</strong><small>Gentle “plup… plup” water drops</small><span class="sound-choice-action">Preview & select</span></button>
+            <button class="water-sound-choice" data-water-style="trickle" type="button"><span class="sound-choice-icon">≈</span><strong>Quiet trickle</strong><small>A tiny, delicate stream</small><span class="sound-choice-action">Preview & select</span></button>
+            <button class="water-sound-choice" data-water-style="ripple" type="button"><span class="sound-choice-icon">◎</span><strong>Calm ripples</strong><small>Soft, rounded water tones</small><span class="sound-choice-action">Preview & select</span></button>
+          </div><div id="preferencesMessage" class="auth-message" role="status"></div>
         </section>
         <section class="account-section hidden" data-account-section="privacy">
           <span class="world-eyebrow">YOUR BOUNDARIES</span><h2>Privacy & safety</h2><p class="muted">Your comfort matters. These controls are personal preferences for this device.</p>
@@ -254,7 +281,8 @@
         <section class="account-section hidden" data-account-section="deletion">
           <span class="world-eyebrow">YOUR ACCOUNT, YOUR CHOICE</span><h2>Account requests</h2><p class="muted">If you decide to leave, submit a request for administrator review. Your account remains active while it is pending.</p>
           <div class="account-danger-zone"><h3>Request account deletion</h3><p class="muted">Tell us why you want to close your account. An administrator will review your request before any action is taken.</p>
-          <label class="field">Reason for leaving<textarea id="deletionReason" rows="4" maxlength="2000" placeholder="Please explain why you want to close your account. (At least 10 characters)"></textarea></label>
+          <label class="field">Reason for leaving <span class="required-mark">* Required</span><textarea id="deletionReason" rows="4" maxlength="2000" required aria-required="true" placeholder="Please explain why you want to close your account. (At least 10 characters)"></textarea></label>
+          <p class="account-help">A reason is compulsory. After the administrator or site owner approves your request, a 24-hour waiting period begins before deletion takes effect.</p>
           <button id="submitDeletionRequest" class="danger" type="button">Submit Deletion Request</button>
           <div id="userDeletionMessage" class="auth-message" role="status" aria-live="polite"></div>
           <div style="margin-top:20px"><h3>Your requests</h3><div id="userDeletionHistory" class="muted">Loading request history…</div></div></div>
@@ -434,7 +462,9 @@ async function loadUserDeletionRequests(){
 async function submitDeletionRequest(){
   const reason=$('deletionReason').value.trim();
   const output=$('userDeletionMessage');
-  if(reason.length<10){output.textContent='Please provide a reason with at least 10 characters.';return;}
+  if(!reason){$('deletionReason').setCustomValidity('A reason is required before you can submit this request.');$('deletionReason').reportValidity();output.textContent='Please explain why you want to delete your account. This field is compulsory.';return;}
+  $('deletionReason').setCustomValidity('');
+  if(reason.length<10){output.textContent='Please provide at least 10 characters so the administrator can review your request.';return;}
   $('submitDeletionRequest').disabled=true;
   $('submitDeletionRequest').textContent='Submitting…';
   const {error}=await sb.from('account_deletion_requests').insert({
@@ -547,18 +577,29 @@ $('signupForm').addEventListener('submit',async e=>{
   $('loginEmail').value=email;
   $('loginError').textContent='Registration received. Check your email and confirm your address before signing in.';
 });
-function playWaterSound(){
-  if(localStorage.getItem('faizai_water_sound')==='off')return;
+function playWaterSound(style=localStorage.getItem('faizai_water_style')||'droplet',force=false){
+  if(!force&&localStorage.getItem('faizai_water_sound')==='off')return;
   try{
     const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;
-    const ctx=new AudioCtx();const duration=2.1;const length=Math.floor(ctx.sampleRate*duration);
-    const buffer=ctx.createBuffer(1,length,ctx.sampleRate);const data=buffer.getChannelData(0);
-    for(let i=0;i<length;i++){const fade=Math.min(1,i/(ctx.sampleRate*.12),((length-i)/(ctx.sampleRate*.45)));data[i]=(Math.random()*2-1)*Math.max(0,fade);}
-    const source=ctx.createBufferSource();source.buffer=buffer;
-    const low=ctx.createBiquadFilter();low.type='lowpass';low.frequency.value=1250;
-    const high=ctx.createBiquadFilter();high.type='highpass';high.frequency.value=150;
-    const gain=ctx.createGain();gain.gain.setValueAtTime(.0001,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.13,ctx.currentTime+.22);gain.gain.setValueAtTime(.10,ctx.currentTime+1.1);gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+duration);
-    source.connect(low);low.connect(high);high.connect(gain);gain.connect(ctx.destination);source.start();source.stop(ctx.currentTime+duration);source.onended=()=>ctx.close();
+    const ctx=new AudioCtx();const master=ctx.createGain();master.gain.value=.42;master.connect(ctx.destination);
+    const now=ctx.currentTime;
+    const tone=(frequency,start,duration,volume,shape='sine',endFrequency=null)=>{
+      const osc=ctx.createOscillator(),gain=ctx.createGain();
+      osc.type=shape;osc.frequency.setValueAtTime(frequency,now+start);
+      if(endFrequency)osc.frequency.exponentialRampToValueAtTime(endFrequency,now+start+duration);
+      gain.gain.setValueAtTime(.0001,now+start);
+      gain.gain.exponentialRampToValueAtTime(volume,now+start+.025);
+      gain.gain.exponentialRampToValueAtTime(.0001,now+start+duration);
+      osc.connect(gain);gain.connect(master);osc.start(now+start);osc.stop(now+start+duration+.04);
+    };
+    if(style==='droplet'){
+      tone(760,.05,.34,.055,'sine',390);tone(520,.48,.30,.042,'sine',300);tone(680,1.02,.28,.038,'sine',360);tone(470,1.55,.32,.035,'sine',280);
+    }else if(style==='trickle'){
+      [0,.22,.47,.72,1.02,1.28,1.55,1.82].forEach((t,i)=>tone(560+(i%3)*105,t,.22,.018,'sine',390+(i%2)*55));
+    }else{
+      tone(330,.08,.72,.035,'sine',245);tone(410,.62,.78,.027,'sine',300);tone(285,1.25,.78,.025,'sine',215);
+    }
+    window.setTimeout(()=>ctx.close().catch(()=>{}),2600);
   }catch(e){/* Audio is optional; the world remains usable if unavailable. */}
 }
 $('enterWorld').addEventListener('click',()=>{
@@ -578,10 +619,19 @@ function loadAccountPreferences(){
   $('prefWaterSound').checked=localStorage.getItem('faizai_water_sound')!=='off';
   $('prefUiSound').checked=localStorage.getItem('faizai_ui_sound')!=='off';
   $('prefProfileVisible').checked=localStorage.getItem('faizai_profile_visible')!=='off';
+  const selectedSound=localStorage.getItem('faizai_water_style')||'droplet';
+  root.querySelectorAll('[data-water-style]').forEach(b=>{const active=b.dataset.waterStyle===selectedSound;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
   const meta=currentUser?.user_metadata||{};
   const nickname=meta.display_nickname||meta.full_name||currentUser?.email?.split('@')[0]||'Member';
-  $('accountNicknameInput').value=meta.display_nickname||meta.full_name||'';
-  $('accountNickname').textContent=nickname;$('accountAvatar').textContent=(nickname.trim()[0]||'U').toUpperCase();
+  $('accountNicknameInput').value=meta.display_nickname||'';
+  $('legalNameInput').value=meta.legal_name||meta.full_name||'';
+  $('genderInput').value=meta.gender||'';
+  $('phoneInput').value=meta.phone_number||'';
+  $('profileEmailInput').value=currentUser?.email||'';
+  $('accountNickname').textContent=nickname;
+  $('profilePhotoInitial').textContent=(nickname.trim()[0]||'U').toUpperCase();
+  if(meta.avatar_url){$('profilePhotoPreview').src=meta.avatar_url;$('profilePhotoPreview').classList.remove('hidden');$('profilePhotoInitial').classList.add('hidden');}
+  else{$('profilePhotoPreview').removeAttribute('src');$('profilePhotoPreview').classList.add('hidden');$('profilePhotoInitial').classList.remove('hidden');}
   $('accountEmail').textContent=currentUser?.email||'';
   $('securityEmail').textContent=currentUser?.email||'';
 }
@@ -590,21 +640,46 @@ function showAccountTab(tab){
   root.querySelectorAll('[data-account-section]').forEach(p=>p.classList.toggle('hidden',p.dataset.accountSection!==tab));
 }
 root.querySelectorAll('[data-account-tab]').forEach(b=>b.addEventListener('click',()=>showAccountTab(b.dataset.accountTab)));
-$('saveNickname').addEventListener('click',async()=>{
-  const value=$('accountNicknameInput').value.trim();const out=$('nicknameMessage');
-  if(value.length<2){out.textContent='Please enter a nickname with at least 2 characters.';return;}
+$('saveProfileDetails').addEventListener('click',async()=>{
+  const legalName=$('legalNameInput').value.trim(),nickname=$('accountNicknameInput').value.trim();
+  const gender=$('genderInput').value,phone=$('phoneInput').value.trim(),newEmail=$('profileEmailInput').value.trim();
+  const out=$('nicknameMessage');
+  if(legalName.length<2){out.textContent='Please enter your full name as shown on your IC.';return;}
+  if(nickname.length<2){out.textContent='Please enter a public nickname with at least 2 characters.';return;}
+  if(!newEmail||!/^\\S+@\\S+\\.\\S+$/.test(newEmail)){out.textContent='Please enter a valid email address.';return;}
   if(!currentUser){out.textContent='Please sign in again.';return;}
-  $('saveNickname').disabled=true;out.textContent='Saving…';
-  const {data,error}=await sb.auth.updateUser({data:{display_nickname:value}});
-  $('saveNickname').disabled=false;
-  if(error){out.textContent='Could not save nickname: '+error.message;return;}
-  currentUser=data.user||currentUser;loadAccountPreferences();out.textContent='Your nickname has been saved.';
+  $('saveProfileDetails').disabled=true;out.textContent='Saving profile…';
+  const attrs={data:{legal_name:legalName,full_name:legalName,display_nickname:nickname,gender,phone_number:phone}};
+  if(newEmail.toLowerCase()!==String(currentUser.email||'').toLowerCase())attrs.email=newEmail;
+  const {data,error}=await sb.auth.updateUser(attrs);
+  $('saveProfileDetails').disabled=false;
+  if(error){out.textContent='Could not save profile: '+error.message;return;}
+  currentUser=data.user||currentUser;loadAccountPreferences();
+  out.textContent=attrs.email?'Profile saved. Please confirm the new email address through the verification message sent to your inbox.':'Your profile details have been saved.';
+});
+$('profilePhotoInput').addEventListener('change',async e=>{
+  const file=e.target.files?.[0];const out=$('profilePhotoMessage');if(!file)return;
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){out.textContent='Please choose a JPG, PNG or WEBP image.';e.target.value='';return;}
+  if(file.size>5*1024*1024){out.textContent='The image must be 5 MB or smaller.';e.target.value='';return;}
+  const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
+  const path=currentUser.id+'/'+Date.now()+'.'+ext;out.textContent='Uploading photo…';
+  const {error}=await sb.storage.from('faiz-avatars').upload(path,file,{upsert:true,contentType:file.type});
+  if(error){out.textContent='Photo upload failed: '+error.message;return;}
+  const {data}=sb.storage.from('faiz-avatars').getPublicUrl(path);
+  const {data:updated,error:updateError}=await sb.auth.updateUser({data:{avatar_url:data.publicUrl}});
+  if(updateError){out.textContent='Photo uploaded but profile could not be updated: '+updateError.message;return;}
+  currentUser=updated.user||currentUser;loadAccountPreferences();out.textContent='Profile picture updated.';
 });
 $('prefLanguage').addEventListener('change',e=>{localStorage.setItem('faizai_language',e.target.value);$('preferencesMessage').textContent='Language preference saved on this device. Interface translation will be rolled out with the language module.';});
 $('prefWaterSound').addEventListener('change',e=>{localStorage.setItem('faizai_water_sound',e.target.checked?'on':'off');$('preferencesMessage').textContent='Water ambience preference saved.';});
 $('prefUiSound').addEventListener('change',e=>{localStorage.setItem('faizai_ui_sound',e.target.checked?'on':'off');$('preferencesMessage').textContent='Interface sound preference saved.';});
 $('prefProfileVisible').addEventListener('change',e=>{localStorage.setItem('faizai_profile_visible',e.target.checked?'on':'off');$('preferencesMessage').textContent='Preference saved on this device. Public profile visibility will be connected when community profiles launch.';});
-$('previewWaterSound').addEventListener('click',()=>{playWaterSound();$('preferencesMessage').textContent='Playing a short water ambience preview.';});
+root.querySelectorAll('[data-water-style]').forEach(button=>button.addEventListener('click',()=>{
+  const style=button.dataset.waterStyle;localStorage.setItem('faizai_water_style',style);
+  root.querySelectorAll('[data-water-style]').forEach(b=>{const active=b===button;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
+  playWaterSound(style,true);
+  $('preferencesMessage').textContent='Selected '+button.querySelector('strong').textContent+'. Preview played.';
+}));
 $('sendPasswordReset').addEventListener('click',async()=>{
   const out=$('securityMessage');$('sendPasswordReset').disabled=true;out.textContent='Sending reset link…';
   const {error}=await sb.auth.resetPasswordForEmail(currentUser.email,{redirectTo:window.location.origin+window.location.pathname});
