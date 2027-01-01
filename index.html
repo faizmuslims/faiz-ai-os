@@ -2,6 +2,28 @@
 .login-card{width:min(420px,100%);background:#151e33;border:1px solid #2b3750;border-radius:18px;padding:30px;box-shadow:0 20px 60px #0006}
 .login-card h1{font-size:25px;margin:0 0 8px}.login-card .brandline{font-weight:800;color:#fff;margin-bottom:24px}.login-card .brandline span{color:#62b6ff}
 .login-card button{width:100%;margin-top:12px}.login-error{color:#ffabb5;min-height:22px;margin-top:12px;font-size:13px}
+#loginPanel{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:clamp(18px,4vw,64px);background:radial-gradient(ellipse at 18% 15%,#17345a 0,transparent 42%),radial-gradient(ellipse at 90% 85%,#142746 0,transparent 35%),#080e1b}
+.welcome-layout{width:min(1120px,100%);min-height:620px;display:grid;grid-template-columns:1.05fr .95fr;background:#101a2c;border:1px solid #2a3a55;border-radius:24px;overflow:hidden;box-shadow:0 30px 90px #0008}
+.welcome-brand{padding:clamp(30px,5vw,68px);display:flex;flex-direction:column;justify-content:center;background:linear-gradient(145deg,#142846,#101a2c 72%);position:relative}
+.welcome-brand:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #ffffff12;border-radius:50%;right:-110px;top:-90px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff05}
+.brandline{font-size:23px;font-weight:800;color:#fff;letter-spacing:.3px}.brandline span{color:#69baff}
+.welcome-kicker,.section-kicker{font-size:10px;letter-spacing:2.2px;color:#83a5ca;font-weight:700;margin-top:18px}
+.welcome-brand h1{font-size:clamp(34px,4vw,52px);line-height:1.12;letter-spacing:-1.7px;margin:28px 0 16px;color:#f2f6ff}
+.welcome-brand h1 span{color:#72baff}.welcome-brand>p{max-width:390px;line-height:1.8;color:#aabbd2;font-size:15px}
+.welcome-foot{margin-top:60px;font-size:10px;letter-spacing:1.5px;color:#8ea6c2}.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#5bd6a0;margin-right:8px;box-shadow:0 0 12px #5bd6a0}
+.welcome-access{padding:clamp(26px,4vw,56px);display:flex;align-items:center;justify-content:center;background:#0e1727}
+.portal-view,.portal-form{width:min(410px,100%)}
+.portal-view h2,.portal-form h2{font-size:27px;letter-spacing:-.6px;margin:12px 0 8px;color:#f2f6ff}
+.portal-view>p,.portal-form>p{font-size:14px;line-height:1.6;margin:0 0 26px}
+.portal-card{width:100%;display:flex;align-items:center;gap:16px;text-align:left;padding:20px;margin:12px 0;background:#15243a;border:1px solid #30445f;border-radius:14px;color:#eef5ff;transition:.18s ease}
+.portal-card:hover{background:#1a2e49;border-color:#65b5ff;transform:translateY(-2px)}
+.portal-card.admin-portal{background:#171f31;border-color:#3b465b}.portal-card.admin-portal:hover{border-color:#a6b6cc}
+.portal-card>span:nth-child(2){flex:1}.portal-card b{display:block;font-size:15px}.portal-card small{display:block;color:#9eafc7;font-size:12px;margin-top:5px;line-height:1.5}
+.portal-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#1c3d60;color:#86c8ff;font-size:21px}.admin-portal .portal-icon{background:#2a3345;color:#d0d9e7}
+.portal-arrow{font-size:21px;color:#8dbce8}.access-note{font-size:11px;color:#7589a5;line-height:1.7;margin-top:24px;border-top:1px solid #27374e;padding-top:18px}
+.portal-form{padding:0;background:transparent;border:0;box-shadow:none}.portal-form .brandline{margin-bottom:18px}.back-link{border:0;background:transparent;color:#8dbce8;padding:0;margin:0 0 24px;font-size:12px;width:auto}.portal-form .field{margin:18px 0}.portal-form .field input{padding:13px}.portal-form .primary{width:100%;padding:13px}
+@media(max-width:780px){.welcome-layout{grid-template-columns:1fr;min-height:auto}.welcome-brand{padding:30px}.welcome-brand h1{font-size:36px;margin:20px 0 10px}.welcome-foot{margin-top:28px}.welcome-access{padding:30px}.welcome-brand:after{width:170px;height:170px}}
+@media(max-width:420px){#loginPanel{padding:10px}.welcome-layout{border-radius:17px}.welcome-brand,.welcome-access{padding:23px}.portal-card{padding:15px}}
 #appShell{min-height:100vh}.top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 @media(max-width:900px){#appShell aside{position:static}}
 
@@ -20,17 +42,35 @@
 @media(max-width:650px){.user-grid{grid-template-columns:1fr}.user-shell{padding:16px}}
 </style></head><body>
 <section id="loginPanel">
-  <form id="loginForm" class="login-card">
-    <div class="brandline">◈ FAIZ <span>AI OS</span></div>
-    <h1>Sign in to FAIZ AI OS</h1>
-    <p class="muted">Access your workspace using your registered account.</p>
-    <label class="field">Email<input id="loginEmail" type="email" autocomplete="username" required maxlength="254"></label>
-    <label class="field">Password<input id="loginPassword" type="password" autocomplete="current-password" required></label>
-    <button id="loginButton" class="primary" type="submit">Sign In</button>
-    <div id="loginError" class="login-error" role="alert" aria-live="polite"></div>
-    <div class="auth-switch">New here? <button id="showSignup" type="button">Create an account</button></div>
-  </form>
-  <form id="signupForm" class="login-card hidden">
+  <div class="welcome-layout">
+    <div class="welcome-brand">
+      <div class="brandline">◈ FAIZ <span>AI OS</span></div>
+      <div class="welcome-kicker">FAIZ DIGITAL LABS · DIGITAL WORKSPACE</div>
+      <h1>One platform.<br><span>Smarter possibilities.</span></h1>
+      <p>A unified digital environment designed to bring your work, tools and operations together.</p>
+      <div class="welcome-foot"><span class="live-dot"></span> SECURE ACCESS · CLOUD CONNECTED</div>
+    </div>
+    <div class="welcome-access">
+      <div id="portalChooser" class="portal-view">
+        <div class="section-kicker">WELCOME</div>
+        <h2>Choose your access</h2>
+        <p class="muted">Select the workspace that matches your account.</p>
+        <button id="chooseUser" class="portal-card" type="button"><span class="portal-icon">◉</span><span><b>User Access</b><small>Sign in or create your personal account.</small></span><span class="portal-arrow">→</span></button>
+        <button id="chooseAdmin" class="portal-card admin-portal" type="button"><span class="portal-icon">▣</span><span><b>Administrator Access</b><small>Restricted access for authorised administrators.</small></span><span class="portal-arrow">→</span></button>
+        <div class="access-note">Access is verified securely. Administrator privileges are assigned separately and cannot be selected during public registration.</div>
+      </div>
+      <form id="loginForm" class="login-card portal-form hidden">
+        <button id="backToPortals" class="back-link" type="button">← Back to access options</button>
+        <div class="section-kicker" id="loginModeLabel">USER ACCESS</div>
+        <h2 id="loginHeading">Sign in to your workspace</h2>
+        <p class="muted" id="loginDescription">Use your registered account to continue.</p>
+        <label class="field">Email<input id="loginEmail" type="email" autocomplete="username" required maxlength="254"></label>
+        <label class="field">Password<input id="loginPassword" type="password" autocomplete="current-password" required></label>
+        <button id="loginButton" class="primary" type="submit">Sign In</button>
+        <div id="loginError" class="login-error" role="alert" aria-live="polite"></div>
+        <div id="userSignupLink" class="auth-switch">New to FAIZ AI OS? <button id="showSignup" type="button">Create an account</button></div>
+      </form>
+      <form id="signupForm" class="login-card portal-form hidden">
     <div class="brandline">◈ FAIZ <span>AI OS</span></div>
     <h1>Create your account</h1>
     <p class="muted">Register to access the FAIZ AI OS workspace.</p>
@@ -74,7 +114,7 @@
 const SUPABASE_URL='https://pmrsjjoegkjqitfjdlvq.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_U5SHjHSO2wcl6_8J3JTplw_-EcQR4uh';
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-let users=[];let deletionRequests=[];let logs=['Admin workspace opened'];let currentUser=null;const $=id=>root.getElementById(id);function showLogin(message=''){ $('appShell').classList.add('hidden'); $('userShell').classList.add('hidden'); $('loginPanel').classList.remove('hidden'); $('loginForm').classList.remove('hidden'); $('signupForm').classList.add('hidden'); $('loginError').textContent=message; $('loginButton').disabled=false; $('loginButton').textContent='Sign In'; }
+let users=[];let deletionRequests=[];let logs=['Admin workspace opened'];let currentUser=null;const $=id=>root.getElementById(id);function showLogin(message=''){ $('appShell').classList.add('hidden'); $('userShell').classList.add('hidden'); $('loginPanel').classList.remove('hidden'); $('portalChooser').classList.remove('hidden'); $('loginForm').classList.add('hidden'); $('signupForm').classList.add('hidden'); $('loginError').textContent=''; $('loginButton').disabled=false; $('loginButton').textContent='Sign In'; $('signupMessage').textContent=''; }
 async function loadDashboard(){
   const status=$('databaseStatus');
   status.textContent='Loading…';
@@ -157,7 +197,14 @@ $('loginForm').addEventListener('submit',async e=>{
   const email=$('loginEmail').value.trim(),password=$('loginPassword').value;
   $('loginButton').disabled=true; $('loginButton').textContent='Signing in…'; $('loginError').textContent='';
   const {error}=await sb.auth.signInWithPassword({email,password});
-  if(error){ showLogin(error.message==='Invalid login credentials'?'Email or password is incorrect.':error.message); return; }
+  if(error){ $('loginButton').disabled=false;$('loginButton').textContent='Sign In';$('loginError').textContent=error.message==='Invalid login credentials'?'Email or password is incorrect.':error.message;return; }
+  const {data:isAdmin,error:roleError}=await sb.rpc('is_current_user_admin');
+  if(roleError||((selectedPortal==='admin')!==(isAdmin===true))){
+    await sb.auth.signOut({scope:'local'});
+    $('loginButton').disabled=false;$('loginButton').textContent='Sign In';
+    $('loginError').textContent=selectedPortal==='admin'?'This account is not authorised for administrator access.':'This is an administrator account. Please choose Administrator Access.';
+    return;
+  }
   const ok=await verifySession();
   if(!ok){ $('loginButton').disabled=false; $('loginButton').textContent='Sign In'; }
 });
@@ -297,7 +344,37 @@ async function reviewDeletionRequest(request,decision,approve,reject){
 $('submitDeletionRequest').addEventListener('click',submitDeletionRequest);
 $('refreshDeletionRequests').addEventListener('click',loadDeletionRequests);
 function show(page){root.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.id!==page));root.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('title').textContent=({dashboard:'Dashboard',users:'User Management',deletionRequests:'Deletion Requests',roles:'Roles & Permissions',ai:'AI Center',logs:'Activity Logs',settings:'Settings'})[page]}root.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));root.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));$('copyRegistrationLink').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(window.location.origin+window.location.pathname);msg('Registration link copied.');}catch(e){msg('Copy failed. Registration URL: '+window.location.href);}});$('saveSettings').addEventListener('click',()=>{const v=$('workspace').value.trim();if(!v){msg('Workspace name cannot be empty');return}addLog('Workspace name changed in this session');msg('Settings are still session-only.')});
-function authMode(mode){const signup=mode==='signup';$('loginForm').classList.toggle('hidden',signup);$('signupForm').classList.toggle('hidden',!signup);$('signupMessage').textContent='';$('loginError').textContent='';}
+let selectedPortal='user';
+function authMode(mode){
+  const signup=mode==='signup';
+  $('portalChooser').classList.add('hidden');
+  $('loginForm').classList.toggle('hidden',signup);
+  $('signupForm').classList.toggle('hidden',!signup);
+  $('signupMessage').textContent='';$('loginError').textContent='';
+  $('loginPassword').value='';
+  if(signup){$('signupName').focus();return;}
+  $('loginModeLabel').textContent=selectedPortal==='admin'?'ADMINISTRATOR ACCESS':'USER ACCESS';
+  $('loginHeading').textContent=selectedPortal==='admin'?'Administrator sign in':'Sign in to your workspace';
+  $('loginDescription').textContent=selectedPortal==='admin'?'Use your authorised administrator credentials.':'Use your registered account to continue.';
+  $('userSignupLink').classList.toggle('hidden',selectedPortal==='admin');
+}
+function choosePortal(mode){
+  selectedPortal=mode;
+  $('loginPanel').classList.remove('hidden');
+  $('portalChooser').classList.add('hidden');
+  $('signupForm').classList.add('hidden');
+  $('loginForm').classList.remove('hidden');
+  authMode('login');
+  $('loginEmail').value='';$('loginPassword').value='';
+  $('loginEmail').focus();
+}
+$('chooseUser').addEventListener('click',()=>choosePortal('user'));
+$('chooseAdmin').addEventListener('click',()=>choosePortal('admin'));
+$('backToPortals').addEventListener('click',()=>{
+  $('loginForm').classList.add('hidden');$('signupForm').classList.add('hidden');
+  $('portalChooser').classList.remove('hidden');$('loginError').textContent='';
+  $('loginPassword').value='';
+});
 $('showSignup').addEventListener('click',()=>authMode('signup'));
 $('showLogin').addEventListener('click',()=>authMode('login'));
 $('signupForm').addEventListener('submit',async e=>{
