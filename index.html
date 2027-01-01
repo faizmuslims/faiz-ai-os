@@ -632,25 +632,30 @@ $('leaveWorld').addEventListener('click',()=>{
   $('entryScreen').classList.remove('hidden');
   window.scrollTo({top:0,behavior:'smooth'});
 });
-function loadAccountPreferences(){
+async function loadAccountPreferences(){
   $('prefLanguage').value=localStorage.getItem('faizai_language')||'both';
   $('prefWaterSound').checked=localStorage.getItem('faizai_water_sound')!=='off';
   $('prefUiSound').checked=localStorage.getItem('faizai_ui_sound')!=='off';
   $('prefProfileVisible').checked=localStorage.getItem('faizai_profile_visible')!=='off';
   const selectedSound=localStorage.getItem('faizai_water_style')||'droplet';
   root.querySelectorAll('[data-water-style]').forEach(b=>{const active=b.dataset.waterStyle===selectedSound;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
-  const meta=currentUser?.user_metadata||{};
-  const nickname=meta.display_nickname||meta.full_name||currentUser?.email?.split('@')[0]||'Member';
-  $('accountNicknameInput').value=meta.display_nickname||'';
-  $('legalNameInput').value=meta.legal_name||meta.full_name||'';
-  $('genderInput').value=meta.gender||'';
-  $('phoneInput').value=meta.phone_number||'';
+  const {data:profile,error:profileError}=await sb.from('member_profiles').select('legal_name,display_nickname,gender,phone_number,avatar_path').eq('user_id',currentUser.id).maybeSingle();
+  const meta=currentUser?.user_metadata||{},p=profile||{};
+  if(profileError)$('nicknameMessage').textContent='Could not load saved profile: '+profileError.message;
+  const nickname=p.display_nickname||meta.display_nickname||meta.full_name||currentUser?.email?.split('@')[0]||'Member';
+  $('accountNicknameInput').value=p.display_nickname||meta.display_nickname||'';
+  $('legalNameInput').value=p.legal_name||meta.full_name||'';
+  $('genderInput').value=p.gender||'';
+  $('phoneInput').value=p.phone_number||'';
   $('profileEmailInput').value=currentUser?.email||'';
   $('accountNickname').textContent=nickname;
   $('accountAvatar').textContent=(nickname.trim()[0]||'U').toUpperCase();
   $('profilePhotoInitial').textContent=(nickname.trim()[0]||'U').toUpperCase();
-  if(meta.avatar_url){$('profilePhotoPreview').src=meta.avatar_url;$('profilePhotoPreview').classList.remove('hidden');$('profilePhotoInitial').classList.add('hidden');}
-  else{$('profilePhotoPreview').removeAttribute('src');$('profilePhotoPreview').classList.add('hidden');$('profilePhotoInitial').classList.remove('hidden');}
+  if(p.avatar_path){
+    const {data:photo}=await sb.storage.from('faiz-avatars').createSignedUrl(p.avatar_path,3600);
+    if(photo?.signedUrl){$('profilePhotoPreview').src=photo.signedUrl;$('profilePhotoPreview').classList.remove('hidden');$('profilePhotoInitial').classList.add('hidden');}
+    else{$('profilePhotoPreview').removeAttribute('src');$('profilePhotoPreview').classList.add('hidden');$('profilePhotoInitial').classList.remove('hidden');}
+  }else{$('profilePhotoPreview').removeAttribute('src');$('profilePhotoPreview').classList.add('hidden');$('profilePhotoInitial').classList.remove('hidden');}
   $('accountEmail').textContent=currentUser?.email||'';
   $('securityEmail').textContent=currentUser?.email||'';
 }
@@ -672,12 +677,16 @@ $('saveProfileDetails').addEventListener('click',async()=>{
   if(!currentUser){out.textContent='Please sign in again.';return;}
   $('saveProfileDetails').disabled=true;out.textContent='Saving profile…';
   const emailChanged=newEmail.toLowerCase()!==String(currentUser.email||'').toLowerCase();
-  const attrs={data:{legal_name:legalName,full_name:legalName,display_nickname:nickname,gender,phone_number:phone}};
-  if(emailChanged)attrs.email=newEmail;
-  const {data,error}=await sb.auth.updateUser(attrs);
-  $('saveProfileDetails').disabled=false;
-  if(error){out.textContent='Could not save profile: '+error.message;return;}
-  currentUser=data.user||currentUser;loadAccountPreferences();
+  const {error:profileError}=await sb.from('member_profiles').upsert({
+    user_id:currentUser.id,legal_name:legalName,display_nickname:nickname,gender,phone_number:phone,updated_at:new Date().toISOString()
+  },{onConflict:'user_id'});
+  if(profileError){$('saveProfileDetails').disabled=false;out.textContent='Could not save profile: '+profileError.message;return;}
+  if(emailChanged){
+    const {data,error}=await sb.auth.updateUser({email:newEmail});
+    if(error){$('saveProfileDetails').disabled=false;out.textContent='Profile details saved, but email change failed: '+error.message;await loadAccountPreferences();return;}
+    currentUser=data.user||currentUser;
+  }
+  $('saveProfileDetails').disabled=false;await loadAccountPreferences();
   if(emailChanged)$('profileEmailInput').value=newEmail;
   out.textContent=emailChanged?'Profile saved. Please confirm the new email address through the verification message sent to your inbox.':'Your profile details have been saved.';
 });
@@ -689,10 +698,11 @@ $('profilePhotoInput').addEventListener('change',async e=>{
   const path=currentUser.id+'/'+Date.now()+'.'+ext;out.textContent='Uploading photo…';
   const {error}=await sb.storage.from('faiz-avatars').upload(path,file,{upsert:true,contentType:file.type});
   if(error){out.textContent='Photo upload failed: '+error.message;return;}
-  const {data}=sb.storage.from('faiz-avatars').getPublicUrl(path);
-  const {data:updated,error:updateError}=await sb.auth.updateUser({data:{avatar_url:data.publicUrl}});
-  if(updateError){out.textContent='Photo uploaded but profile could not be updated: '+updateError.message;return;}
-  currentUser=updated.user||currentUser;loadAccountPreferences();out.textContent='Profile picture updated.';
+  const {error:profileError}=await sb.from('member_profiles').upsert({
+    user_id:currentUser.id,avatar_path:path,updated_at:new Date().toISOString()
+  },{onConflict:'user_id'});
+  if(profileError){await sb.storage.from('faiz-avatars').remove([path]);out.textContent='Photo uploaded but profile could not be updated: '+profileError.message;return;}
+  await loadAccountPreferences();out.textContent='Profile picture updated.';
 });
 $('prefLanguage').addEventListener('change',e=>{localStorage.setItem('faizai_language',e.target.value);$('preferencesMessage').textContent='Language preference saved on this device. Interface translation will be rolled out with the language module.';});
 $('prefWaterSound').addEventListener('change',e=>{localStorage.setItem('faizai_water_sound',e.target.checked?'on':'off');$('preferencesMessage').textContent='Water ambience preference saved.';});
