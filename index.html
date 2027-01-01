@@ -694,6 +694,8 @@ $('profilePhotoInput').addEventListener('change',async e=>{
   const file=e.target.files?.[0];const out=$('profilePhotoMessage');if(!file)return;
   if(!['image/jpeg','image/png','image/webp'].includes(file.type)){out.textContent='Please choose a JPG, PNG or WEBP image.';e.target.value='';return;}
   if(file.size>5*1024*1024){out.textContent='The image must be 5 MB or smaller.';e.target.value='';return;}
+  const {data:existingProfile,error:profileLookupError}=await sb.from('member_profiles').select('user_id').eq('user_id',currentUser.id).maybeSingle();
+  if(profileLookupError||!existingProfile){out.textContent='Please save your profile details before uploading a profile picture.';e.target.value='';return;}
   const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
   const path=currentUser.id+'/'+Date.now()+'.'+ext;out.textContent='Uploading photo…';
   const {error}=await sb.storage.from('faiz-avatars').upload(path,file,{upsert:true,contentType:file.type});
