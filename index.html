@@ -245,15 +245,15 @@
           <div class="account-section-title"><div><span class="world-eyebrow">YOUR IDENTITY</span><h2>Profile details</h2><p class="muted">Your personal details stay private unless you choose to share them.</p></div></div>
           <div class="profile-photo-editor"><div class="profile-photo-preview"><img id="profilePhotoPreview" alt="Profile photo" class="hidden"><span id="profilePhotoInitial">U</span></div><div><strong>Profile picture</strong><p class="account-help">JPG, PNG or WEBP. Maximum 5 MB.</p><label class="secondary profile-upload-label" for="profilePhotoInput">Choose photo</label><input id="profilePhotoInput" type="file" accept="image/png,image/jpeg,image/webp" class="hidden"><div id="profilePhotoMessage" class="auth-message" role="status"></div></div></div>
           <div class="profile-fields-grid">
-            <label class="field">Full name (as shown on your IC)<input id="legalNameInput" maxlength="120" autocomplete="name" placeholder="Enter your full legal name"></label>
+            <label class="field">Full name (as shown on your IC)<input id="legalNameInput" maxlength="120" autocomplete="name" required placeholder="Enter your full legal name"></label>
             <label class="field">Public nickname<input id="accountNicknameInput" maxlength="32" placeholder="Choose a nickname"></label>
-            <label class="field">Gender<select id="genderInput"><option value="">Prefer not to say</option><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select></label>
-            <label class="field">Phone number<input id="phoneInput" type="tel" maxlength="25" autocomplete="tel" placeholder="+60 1X-XXXX XXXX"></label>
-            <label class="field profile-field-wide">Email address<input id="profileEmailInput" type="email" autocomplete="email" placeholder="name@example.com"></label>
+            <label class="field">Gender<select id="genderInput" required><option value="prefer_not_to_say">Prefer not to say</option><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select></label>
+            <label class="field">Phone number<input id="phoneInput" type="tel" maxlength="25" autocomplete="tel" required placeholder="+60 1X-XXXX XXXX"></label>
+            <label class="field profile-field-wide">Email address<input id="profileEmailInput" type="email" autocomplete="email" required placeholder="name@example.com"></label>
           </div>
           <p class="account-help">Your registered email is never shown on community posts. Changing your email requires confirmation through your inbox. We are collecting your name as printed on your IC, not your IC number.</p>
           <button id="saveProfileDetails" class="primary" type="button">Save profile details</button><div id="nicknameMessage" class="auth-message" role="status"></div>
-          <div class="account-info-grid"><div><small>Account role</small><strong id="userRole">User</strong></div><div><small>Account status</small><strong id="userStatus">Active</strong></div></div>
+          <div class="account-info-grid"><div><small>Registered email</small><strong id="userEmail">—</strong></div><div><small>Account role</small><strong id="userRole">User</strong></div><div><small>Account status</small><strong id="userStatus">Active</strong></div></div>
         </section>
         <section class="account-section hidden" data-account-section="preferences">
           <span class="world-eyebrow">YOUR EXPERIENCE</span><h2>Preferences</h2><p class="muted">Adjust how FAIZ AI OS feels and sounds when you visit.</p>
