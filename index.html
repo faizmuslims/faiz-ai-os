@@ -4,24 +4,69 @@
 .login-card button{width:100%;margin-top:12px}.login-error{color:#ffabb5;min-height:22px;margin-top:12px;font-size:13px}
 #appShell{min-height:100vh}.top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 @media(max-width:900px){#appShell aside{position:static}}
+
+.auth-switch{display:flex;justify-content:center;gap:8px;margin-top:16px;font-size:13px;color:#95a4bf}
+.auth-switch button{width:auto;margin:0;padding:0;background:none;border:0;color:#70baff;text-decoration:underline}
+.auth-message{min-height:22px;margin-top:12px;font-size:13px;color:#7de0b8}
+.user-shell{min-height:100vh;padding:28px;background:radial-gradient(circle at top right,#1b3760 0,transparent 38%),#0b1020}
+.user-wrap{max-width:980px;margin:0 auto}
+.user-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.user-hero{padding:30px;background:#151e33;border:1px solid #2b3750;border-radius:18px;margin-bottom:18px}
+.user-hero h1{margin:0 0 8px;font-size:30px}
+.user-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.user-stat{padding:20px;background:#151e33;border:1px solid #2b3750;border-radius:14px}
+.user-stat small{color:#95a4bf;display:block;margin-bottom:10px}
+.user-stat strong{font-size:18px;overflow-wrap:anywhere}
+@media(max-width:650px){.user-grid{grid-template-columns:1fr}.user-shell{padding:16px}}
 </style></head><body>
 <section id="loginPanel">
   <form id="loginForm" class="login-card">
     <div class="brandline">◈ FAIZ <span>AI OS</span></div>
-    <h1>Admin Sign In</h1>
-    <p class="muted">Sign in using your authorised administrator account.</p>
+    <h1>Sign in to FAIZ AI OS</h1>
+    <p class="muted">Access your workspace using your registered account.</p>
     <label class="field">Email<input id="loginEmail" type="email" autocomplete="username" required maxlength="254"></label>
     <label class="field">Password<input id="loginPassword" type="password" autocomplete="current-password" required></label>
     <button id="loginButton" class="primary" type="submit">Sign In</button>
     <div id="loginError" class="login-error" role="alert" aria-live="polite"></div>
-    <p class="muted" style="font-size:12px;margin-top:18px">Access is restricted to approved FAIZ AI OS administrators.</p>
+    <div class="auth-switch">New here? <button id="showSignup" type="button">Create an account</button></div>
+  </form>
+  <form id="signupForm" class="login-card hidden">
+    <div class="brandline">◈ FAIZ <span>AI OS</span></div>
+    <h1>Create your account</h1>
+    <p class="muted">Register to access the FAIZ AI OS workspace.</p>
+    <label class="field">Full name<input id="signupName" type="text" autocomplete="name" required maxlength="80"></label>
+    <label class="field">Email<input id="signupEmail" type="email" autocomplete="email" required maxlength="254"></label>
+    <label class="field">Password<input id="signupPassword" type="password" autocomplete="new-password" required minlength="8"></label>
+    <label class="field">Confirm password<input id="signupConfirmPassword" type="password" autocomplete="new-password" required minlength="8"></label>
+    <button id="signupButton" class="primary" type="submit">Create Account</button>
+    <div id="signupMessage" class="auth-message" role="status" aria-live="polite"></div>
+    <div class="auth-switch">Already registered? <button id="showLogin" type="button">Back to sign in</button></div>
   </form>
 </section>
-<div id="appShell" class="hidden"><aside><div class="brand">◈ FAIZ <span>AI OS</span></div><div class="sub">ADMINISTRATION</div><nav id="nav"><button class="active" data-page="dashboard">▦ Dashboard</button><button data-page="users">♙ Users</button><button data-page="roles">⚿ Roles & Permissions</button><button data-page="ai">✧ AI Center</button><button data-page="logs">≡ Activity Logs</button><button data-page="settings">⚙ Settings</button></nav><div class="sub">FAIZ DIGITAL LABS</div></aside><main><div class="top"><div><h1 id="title">Dashboard</h1><div class="muted">FAIZ AI OS · Administration workspace</div></div><div class="top-actions"><span id="authBadge" class="badge">● Verifying admin</span><button id="refreshDashboard" class="secondary" type="button">↻ Refresh data</button><button id="logoutButton" class="secondary" type="button">Log out</button></div></div><p class="hint">Live dashboard data is loaded from Supabase after administrator verification. User management, permissions, activity tracking and AI services are being connected in stages.</p><div id="notice" class="notice" aria-live="polite"></div><section id="dashboard"><div class="grid"><div class="card"><small>Total registered users</small><strong id="statUsers">—</strong></div><div class="card"><small>Active users</small><strong id="statActive">—</strong></div><div class="card"><small>Defined roles</small><strong id="statRoles">—</strong></div><div class="card"><small>AI service</small><strong style="font-size:23px">Not connected</strong></div></div><div class="cols"><div class="panel"><h3>System overview</h3><div class="row">Frontend <span class="pill">Online</span></div><div class="row">Authentication <span class="pill">Supabase Auth</span></div><div class="row">Database <span id="databaseStatus" class="pill">Checking…</span></div><div class="row">AI engine <span class="muted">Not connected</span></div></div><div class="panel"><h3>Quick actions</h3><div class="row"><span>Manage demo users</span><button class="secondary" data-go="users">Open</button></div><div class="row"><span>Review role definitions</span><button class="secondary" data-go="roles">Open</button></div><div class="row"><span>View demo activity</span><button class="secondary" data-go="logs">Open</button></div></div></div></section><section id="users" class="hidden"><div class="panel"><div class="top"><h3>Demo user management</h3><button id="addUser" class="primary">+ Create demo user</button></div><div class="tablewrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Action</th></tr></thead><tbody id="userRows"></tbody></table></div></div></section><section id="roles" class="hidden"><div class="panel"><h3>Role definitions (demonstration)</h3><div class="row"><div><b>Super Admin</b><div class="muted">Full access (future implementation)</div></div><span class="pill">Full</span></div><div class="row"><div><b>Administrator</b><div class="muted">Manage users and settings</div></div><span class="pill">Manage</span></div><div class="row"><div><b>Standard User</b><div class="muted">Use approved tools</div></div><span class="pill">Use</span></div><div class="row"><div><b>Viewer</b><div class="muted">Read-only access</div></div><span class="pill">Read</span></div><p class="muted">These labels do not enforce security permissions yet.</p></div></section><section id="ai" class="hidden"><div class="panel"><h3>AI Control Center</h3><div class="row">AI Chat <span class="muted">Planned</span></div><div class="row">Document Reader <span class="muted">Planned</span></div><div class="row">Agent Management <span class="muted">Planned</span></div><p class="hint">No AI API or local model is connected. This page is a design placeholder.</p></div></section><section id="logs" class="hidden"><div class="panel"><h3>Demo activity log</h3><div id="logRows"></div></div></section><section id="settings" class="hidden"><div class="panel"><h3>Application settings</h3><label class="field">Workspace name<input id="workspace" value="Faiz Digital Labs" maxlength="60"></label><button id="saveSettings" class="primary">Save in this tab</button><p class="muted">This setting is temporary and resets when the page reloads.</p></div></section><footer>FAIZ AI OS v1.0 · Live dashboard · Secure administrator workspace.</footer></main></div><dialog id="userDialog"><form id="userForm"><h3>Create demo user</h3><label class="field">Name<input id="newName" required maxlength="50"></label><label class="field">Email (demo only)<input id="newEmail" type="email" required maxlength="100"></label><label class="field">Role<select id="newRole"><option>Standard User</option><option>Viewer</option><option>Administrator</option><option>Super Admin</option></select></label><div class="actions"><button class="primary" type="submit">Add user</button><button class="secondary" id="cancelUser" type="button">Cancel</button></div></form></dialog><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script><script>(()=>{const root=document;
+<div id="userShell" class="user-shell hidden">
+  <div class="user-wrap">
+    <div class="user-head">
+      <div class="brand">◈ FAIZ <span>AI OS</span><div class="muted" style="font-size:12px;font-weight:400;margin-top:5px">PERSONAL WORKSPACE</div></div>
+      <div class="actions"><span id="userRoleBadge" class="badge">● User</span><button id="userLogoutButton" class="secondary" type="button">Log out</button></div>
+    </div>
+    <div class="user-hero">
+      <p class="muted" style="margin:0 0 8px">WELCOME TO YOUR WORKSPACE</p>
+      <h1 id="userWelcome">Hello</h1>
+      <p class="muted">Your account is connected to FAIZ AI OS. Your profile and access status are managed securely.</p>
+    </div>
+    <div class="user-grid">
+      <div class="user-stat"><small>Registered email</small><strong id="userEmail">—</strong></div>
+      <div class="user-stat"><small>Account role</small><strong id="userRole">User</strong></div>
+      <div class="user-stat"><small>Account status</small><strong id="userStatus">Active</strong></div>
+    </div>
+    <p class="muted" style="font-size:12px;margin-top:22px">FAIZ AI OS · User workspace</p>
+  </div>
+</div>
+<div id="appShell" class="hidden"><aside><div class="brand">◈ FAIZ <span>AI OS</span></div><div class="sub">ADMINISTRATION</div><nav id="nav"><button class="active" data-page="dashboard">▦ Dashboard</button><button data-page="users">♙ Users</button><button data-page="roles">⚿ Roles & Permissions</button><button data-page="ai">✧ AI Center</button><button data-page="logs">≡ Activity Logs</button><button data-page="settings">⚙ Settings</button></nav><div class="sub">FAIZ DIGITAL LABS</div></aside><main><div class="top"><div><h1 id="title">Dashboard</h1><div class="muted">FAIZ AI OS · Administration workspace</div></div><div class="top-actions"><span id="authBadge" class="badge">● Verifying admin</span><button id="refreshDashboard" class="secondary" type="button">↻ Refresh data</button><button id="logoutButton" class="secondary" type="button">Log out</button></div></div><p class="hint">Live account data is loaded from Supabase. Public registration and user sign-in are enabled; administration access remains restricted to approved admins.</p><div id="notice" class="notice" aria-live="polite"></div><section id="dashboard"><div class="grid"><div class="card"><small>Total registered users</small><strong id="statUsers">—</strong></div><div class="card"><small>Active users</small><strong id="statActive">—</strong></div><div class="card"><small>Defined roles</small><strong id="statRoles">—</strong></div><div class="card"><small>AI service</small><strong style="font-size:23px">Not connected</strong></div></div><div class="cols"><div class="panel"><h3>System overview</h3><div class="row">Frontend <span class="pill">Online</span></div><div class="row">Authentication <span class="pill">Supabase Auth</span></div><div class="row">Database <span id="databaseStatus" class="pill">Checking…</span></div><div class="row">AI engine <span class="muted">Not connected</span></div></div><div class="panel"><h3>Quick actions</h3><div class="row"><span>Manage registered users</span><button class="secondary" data-go="users">Open</button></div><div class="row"><span>Review role definitions</span><button class="secondary" data-go="roles">Open</button></div><div class="row"><span>View session activity</span><button class="secondary" data-go="logs">Open</button></div></div></div></section><section id="users" class="hidden"><div class="panel"><div class="top"><div><h3>Registered users</h3><p class="muted">Accounts created through FAIZ AI OS registration.</p></div><button id="copyRegistrationLink" class="secondary" type="button">Copy registration link</button></div><div class="tablewrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Registered</th><th>Action</th></tr></thead><tbody id="userRows"><tr><td colspan="6" class="muted">Loading registered users…</td></tr></tbody></table></div></div></section><section id="roles" class="hidden"><div class="panel"><h3>Role definitions (demonstration)</h3><div class="row"><div><b>Super Admin</b><div class="muted">Full access (future implementation)</div></div><span class="pill">Full</span></div><div class="row"><div><b>Administrator</b><div class="muted">Manage users and settings</div></div><span class="pill">Manage</span></div><div class="row"><div><b>Standard User</b><div class="muted">Use approved tools</div></div><span class="pill">Use</span></div><div class="row"><div><b>Viewer</b><div class="muted">Read-only access</div></div><span class="pill">Read</span></div><p class="muted">These labels do not enforce security permissions yet.</p></div></section><section id="ai" class="hidden"><div class="panel"><h3>AI Control Center</h3><div class="row">AI Chat <span class="muted">Planned</span></div><div class="row">Document Reader <span class="muted">Planned</span></div><div class="row">Agent Management <span class="muted">Planned</span></div><p class="hint">No AI API or local model is connected. This page is a design placeholder.</p></div></section><section id="logs" class="hidden"><div class="panel"><h3>Demo activity log</h3><div id="logRows"></div></div></section><section id="settings" class="hidden"><div class="panel"><h3>Application settings</h3><label class="field">Workspace name<input id="workspace" value="Faiz Digital Labs" maxlength="60"></label><button id="saveSettings" class="primary">Save in this tab</button><p class="muted">This setting is temporary and resets when the page reloads.</p></div></section><footer>FAIZ AI OS v1.0 · Live dashboard · Secure administrator workspace.</footer></main></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script><script>(()=>{const root=document;
 const SUPABASE_URL='https://pmrsjjoegkjqitfjdlvq.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_U5SHjHSO2wcl6_8J3JTplw_-EcQR4uh';
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-let users=[{name:'Faiz (Demo)',email:'faiz@example.test',role:'Super Admin',active:true},{name:'Aina (Demo)',email:'aina@example.test',role:'Standard User',active:true},{name:'Demo Viewer',email:'viewer@example.test',role:'Viewer',active:true}];let logs=['Demo workspace initialized'];const $=id=>root.getElementById(id);function showLogin(message=''){ $('appShell').classList.add('hidden'); $('loginPanel').classList.remove('hidden'); $('loginError').textContent=message; $('loginButton').disabled=false; $('loginButton').textContent='Sign In'; }
+let users=[];let logs=['Admin workspace opened'];let currentUser=null;const $=id=>root.getElementById(id);function showLogin(message=''){ $('appShell').classList.add('hidden'); $('userShell').classList.add('hidden'); $('loginPanel').classList.remove('hidden'); $('loginForm').classList.remove('hidden'); $('signupForm').classList.add('hidden'); $('loginError').textContent=message; $('loginButton').disabled=false; $('loginButton').textContent='Sign In'; }
 async function loadDashboard(){
   const status=$('databaseStatus');
   status.textContent='Loading…';
@@ -50,16 +95,51 @@ async function loadDashboard(){
   status.textContent='Connected';
   status.className='pill';
 }
-async function verifyAdmin(){
+async function loadUsers(){
+  const {data,error}=await sb.from('dashboard_users')
+    .select('id,auth_user_id,name,email,role,status,created_at')
+    .order('created_at',{ascending:false});
+  if(error){msg('Could not load users: '+error.message);return;}
+  users=data||[];
+  renderUsers();
+}
+async function verifySession(){
   const {data:{user},error:userError}=await sb.auth.getUser();
-  if(userError||!user){ await sb.auth.signOut({scope:'local'}); showLogin('Please sign in to continue.'); return false; }
+  if(userError||!user){await sb.auth.signOut({scope:'local'});showLogin('Please sign in to continue.');return false;}
+  currentUser=user;
   const {data:isAdmin,error:adminError}=await sb.rpc('is_current_user_admin');
-  if(adminError){ await sb.auth.signOut({scope:'local'}); showLogin('Admin verification failed. Please contact the system administrator.'); return false; }
-  if(isAdmin!==true){ await sb.auth.signOut({scope:'local'}); showLogin('This account is not authorised to access the Admin Dashboard.'); return false; }
+  if(adminError){await sb.auth.signOut({scope:'local'});showLogin('Admin verification failed. Please try again.');return false;}
   $('loginPanel').classList.add('hidden');
-  $('appShell').classList.remove('hidden');
-  $('authBadge').textContent='● Admin · '+(user.email||'Authenticated');
-  await loadDashboard();
+  if(isAdmin===true){
+    $('userShell').classList.add('hidden');
+    $('appShell').classList.remove('hidden');
+    $('authBadge').textContent='● Admin · '+(user.email||'Authenticated');
+    await loadDashboard();
+    await loadUsers();
+    addLog('Administrator signed in');
+    return true;
+  }
+  const {data:profile,error:profileError}=await sb.from('dashboard_users')
+    .select('name,email,role,status')
+    .eq('auth_user_id',user.id)
+    .maybeSingle();
+  if(profileError||!profile){
+    await sb.auth.signOut({scope:'local'});
+    showLogin('Your account profile could not be loaded. Please contact the administrator.');
+    return false;
+  }
+  if(profile.status!=='active'){
+    await sb.auth.signOut({scope:'local'});
+    showLogin('Your account is currently inactive. Please contact the administrator.');
+    return false;
+  }
+  $('appShell').classList.add('hidden');
+  $('userShell').classList.remove('hidden');
+  $('userWelcome').textContent='Hello, '+(profile.name||'there');
+  $('userEmail').textContent=profile.email||user.email||'—';
+  $('userRole').textContent=profile.role||'user';
+  $('userRoleBadge').textContent='● '+(profile.role||'user');
+  $('userStatus').textContent='Active';
   return true;
 }
 $('loginForm').addEventListener('submit',async e=>{
@@ -68,14 +148,14 @@ $('loginForm').addEventListener('submit',async e=>{
   $('loginButton').disabled=true; $('loginButton').textContent='Signing in…'; $('loginError').textContent='';
   const {error}=await sb.auth.signInWithPassword({email,password});
   if(error){ showLogin(error.message==='Invalid login credentials'?'Email or password is incorrect.':error.message); return; }
-  const ok=await verifyAdmin();
+  const ok=await verifySession();
   if(!ok){ $('loginButton').disabled=false; $('loginButton').textContent='Sign In'; }
 });
-$('refreshDashboard').addEventListener('click',loadDashboard);
+$('refreshDashboard').addEventListener('click',async()=>{await loadDashboard();await loadUsers();});
 $('logoutButton').addEventListener('click',async()=>{
   const {error}=await sb.auth.signOut({scope:'local'});
   if(error){msg('Logout failed: '+error.message);return;}
-  showLogin('You have been signed out.');
+  currentUser=null;showLogin('You have been signed out.');
 });
 sb.auth.onAuthStateChange((event)=>{
   if(event==='SIGNED_OUT') showLogin('You have been signed out.');
@@ -83,8 +163,57 @@ sb.auth.onAuthStateChange((event)=>{
 async function initAuth(){
   $('loginPanel').classList.remove('hidden');
   $('appShell').classList.add('hidden');
+  $('userShell').classList.add('hidden');
   const {data:{session}}=await sb.auth.getSession();
-  if(session) await verifyAdmin();
+  if(session) await verifySession();
   else showLogin();
 }
-function msg(t){$('notice').textContent=t;setTimeout(()=>{if($('notice').textContent===t)$('notice').textContent=''},4500)}function addLog(t){logs.unshift(t);logs=logs.slice(0,30);renderLogs()}function renderLogs(){const el=$('logRows');el.replaceChildren();logs.forEach(t=>{const r=document.createElement('div');r.className='row';r.textContent=t;el.append(r)})}function renderUsers(){const el=$('userRows');el.replaceChildren();users.forEach((u,i)=>{const tr=document.createElement('tr');[u.name,u.email,u.role,u.active?'Active':'Disabled'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});const td=document.createElement('td');const b=document.createElement('button');b.className='secondary';b.textContent=u.active?'Disable':'Enable';b.addEventListener('click',()=>{u.active=!u.active;addLog(`${u.name}: ${u.active?'enabled':'disabled'} (demo)`);renderUsers();msg('Demo user status updated')});td.append(b);tr.append(td);el.append(tr)});$('statUsers').textContent=users.length;$('statActive').textContent=users.filter(u=>u.active).length}function show(page){root.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.id!==page));root.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('title').textContent=({dashboard:'Dashboard',users:'User Management',roles:'Roles & Permissions',ai:'AI Center',logs:'Activity Logs',settings:'Settings'})[page]}root.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));root.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));$('addUser').addEventListener('click',()=>$('userDialog').showModal());$('cancelUser').addEventListener('click',()=>$('userDialog').close());$('userForm').addEventListener('submit',e=>{e.preventDefault();const name=$('newName').value.trim(),email=$('newEmail').value.trim();if(!name||!email||!$('newEmail').validity.valid){msg('Enter a valid name and email');return}if(users.some(u=>u.email.toLowerCase()===email.toLowerCase())){msg('Email already exists in demo list');return}users.push({name,email,role:$('newRole').value,active:true});addLog(`Demo user created: ${name}`);renderUsers();$('userDialog').close();$('userForm').reset();msg('Demo user added')});$('saveSettings').addEventListener('click',()=>{const v=$('workspace').value.trim();if(!v){msg('Workspace name cannot be empty');return}addLog('Demo workspace name changed');msg('Saved temporarily in this tab')});renderUsers();renderLogs();initAuth()})();</script></body></html>
+function msg(t){$('notice').textContent=t;setTimeout(()=>{if($('notice').textContent===t)$('notice').textContent=''},4500)}function addLog(t){logs.unshift(t);logs=logs.slice(0,30);renderLogs()}function renderLogs(){const el=$('logRows');el.replaceChildren();logs.forEach(t=>{const r=document.createElement('div');r.className='row';r.textContent=t;el.append(r)})}function renderUsers(){
+  const el=$('userRows');el.replaceChildren();
+  if(!users.length){const tr=document.createElement('tr');const td=document.createElement('td');td.colSpan=6;td.className='muted';td.textContent='No registered users yet.';tr.append(td);el.append(tr);return;}
+  users.forEach(u=>{
+    const tr=document.createElement('tr');
+    [u.name,u.email,u.role||'user',u.status||'active',u.created_at?new Date(u.created_at).toLocaleDateString():'—'].forEach(v=>{
+      const td=document.createElement('td');td.textContent=String(v??'');tr.append(td);
+    });
+    const td=document.createElement('td');
+    const b=document.createElement('button');
+    const active=u.status==='active';
+    b.className=active?'danger':'secondary';
+    b.textContent=active?'Disable':'Activate';
+    b.disabled=!!(currentUser&&u.auth_user_id===currentUser.id);
+    b.title=b.disabled?'You cannot change your own account status here':'Change account status';
+    b.addEventListener('click',async()=>{
+      b.disabled=true;
+      const next=active?'inactive':'active';
+      const {error}=await sb.from('dashboard_users').update({status:next}).eq('id',u.id);
+      if(error){msg('Could not update account: '+error.message);b.disabled=false;return;}
+      addLog('Account status changed: '+u.email+' → '+next);
+      await loadUsers();
+      await loadDashboard();
+      msg('Account status updated.');
+    });
+    td.append(b);tr.append(td);el.append(tr);
+  });
+}
+function show(page){root.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.id!==page));root.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('title').textContent=({dashboard:'Dashboard',users:'User Management',roles:'Roles & Permissions',ai:'AI Center',logs:'Activity Logs',settings:'Settings'})[page]}root.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));root.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));$('copyRegistrationLink').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(window.location.origin+window.location.pathname);msg('Registration link copied.');}catch(e){msg('Copy failed. Registration URL: '+window.location.href);}});$('saveSettings').addEventListener('click',()=>{const v=$('workspace').value.trim();if(!v){msg('Workspace name cannot be empty');return}addLog('Workspace name changed in this session');msg('Settings are still session-only.')});
+function authMode(mode){const signup=mode==='signup';$('loginForm').classList.toggle('hidden',signup);$('signupForm').classList.toggle('hidden',!signup);$('signupMessage').textContent='';$('loginError').textContent='';}
+$('showSignup').addEventListener('click',()=>authMode('signup'));
+$('showLogin').addEventListener('click',()=>authMode('login'));
+$('signupForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=$('signupName').value.trim(),email=$('signupEmail').value.trim(),password=$('signupPassword').value,confirm=$('signupConfirmPassword').value;
+  if(password!==confirm){$('signupMessage').textContent='Passwords do not match.';return;}
+  if(password.length<8){$('signupMessage').textContent='Password must be at least 8 characters.';return;}
+  $('signupButton').disabled=true;$('signupButton').textContent='Creating account…';$('signupMessage').textContent='';
+  const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:name},emailRedirectTo:window.location.origin+window.location.pathname}});
+  $('signupButton').disabled=false;$('signupButton').textContent='Create Account';
+  if(error){$('signupMessage').textContent=error.message;return;}
+  if(data.session){await verifySession();return;}
+  $('signupForm').reset();
+  authMode('login');
+  $('loginEmail').value=email;
+  $('loginError').textContent='Registration received. Check your email and confirm your address before signing in.';
+});
+$('userLogoutButton').addEventListener('click',async()=>{const {error}=await sb.auth.signOut({scope:'local'});if(error){msg('Logout failed: '+error.message);return;}currentUser=null;showLogin('You have been signed out.');});
+renderLogs();initAuth()})();</script></body></html>
